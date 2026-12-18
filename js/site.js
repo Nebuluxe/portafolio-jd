@@ -10,6 +10,7 @@ import { initFilters } from './modules/filters.js';
 import { initProjects } from './modules/projects.js';
 import { initCopy } from './modules/copy.js';
 import { initReveal } from './modules/reveal.js';
+import { initPetCompanion } from './modules/pet-companion.js';
 import { PROJECTS } from './modules/projects-data.js';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -22,4 +23,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjects({ projects: PROJECTS });
   initCopy(CONFIG);
   initReveal();
+  initPetCompanion();
 });

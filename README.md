@@ -8,6 +8,9 @@ Portafolio profesional v2.5 de **Joaquín Andrés Díaz Silva** (Nebuluxe / Jdia
 - `css/vars.css`, `css/base.css`, `css/layout.css`, `css/components.css`, `css/utilities.css` — CSS modular con variables y capas (`@layer`). Tema oscuro único.
 - `js/site.js` + `js/modules/*.js` — JavaScript modular (ES modules, sin bundler).
 - `img/` — assets del proyecto (iconos de tecnologías, capturas de ORUS, API Estimación Peso/Altura, Juegos JS, logos de Duoc UC y FolderSoft).
+- `img/pet/` — mascotas pixel art: `kuki/idle.png` y `hashi/idle.png`.
+- `css/components/pet-companion.css` — estilos de las mascotas.
+- `js/modules/pet-companion.js` — controlador de comportamiento de las mascotas.
 - `files/Joaquin-Diaz-CV.pdf` — CV.
 
 ## Características v2.5
@@ -21,6 +24,7 @@ Portafolio profesional v2.5 de **Joaquín Andrés Díaz Silva** (Nebuluxe / Jdia
 - Modal de detalle de proyecto accesible con contraste WCAG AA (cierre con ESC, botón × y clic en backdrop).
 - Contacto con email, GitHub, LinkedIn y portafolio personal (enlaces con texto descriptivo).
 - Footer profesional con marca, enlaces directos y copyright.
+- Mascotas pixel art (Kuki y Hashi) en la esquina inferior derecha con comportamientos independientes: idle, walk, jump, sleep, stretch, grooming. Respetan `prefers-reduced-motion`.
 - Playlist/reproductor musical eliminado por completo.
 - Accesibilidad: contraste AA, foco visible por teclado, `prefers-reduced-motion`, navegación semántica, menú móvil con ARIA, enlace "Saltar al contenido".
 - Rendimiento: cero dependencias innecesarias, animaciones GPU-friendly (transform/opacity), CSS modular, ES modules sin bundler.
