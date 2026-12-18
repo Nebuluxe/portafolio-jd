@@ -9,6 +9,7 @@ export const CONFIG = {
   email: 'jadiazs2003@gmail.com',
 
   github: 'https://github.com/Nebuluxe',
-  linkedin: 'https://www.linkedin.com/in/joaquin-diaz-a6ba2b186/',
+  linkedin: 'https://www.linkedin.com/in/joaqu%C3%ADn-d%C3%ADaz-a6ba2b186/',
   cv: 'files/Joaquin-Diaz-CV.pdf',
+  spotify: 'https://open.spotify.com/playlist/3o9rhEB6x2PsISybgDJA94',
 };
