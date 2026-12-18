@@ -1,0 +1,44 @@
+/* --------------------------------------------------------------
+   portafolio v2 — Variables de diseño (design tokens)
+   Joaquín Andrés Díaz Silva — Nebuluxe / Jdiaz — Santiago, Chile
+   Tema único: oscuro (Editorial Telemetry & Systems Console)
+-------------------------------------------------------------- */
+
+/* Colores — Tema oscuro único */
+:root {
+  /* Fondos */
+  --color-bg: #031016;
+  --color-bg-body: #03131a;
+  --color-surface: #071420;
+  --color-surface-2: #0a1b29;
+
+  /* Bordes y división */
+  --color-border: #162a38;
+  --color-border-hover: #304a5e;
+
+  /* Texto */
+  --color-text: #e8eaf0;
+  --color-text-muted: #9fb4c8;
+  --color-text-dim: #6b8a9e;
+
+  /* Acento ámbar cálido (luz de la lámpara) */
+  --color-accent: #f59e0b;
+  --color-accent-hover: #fbbf24;
+  --color-accent-text: #7a3e00;
+  --color-accent-bg: rgba(245, 158, 11, 0.10);
+  --color-accent-border: rgba(245, 158, 11, 0.35);
+
+  /* Tipografía */
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'Segoe UI Mono', 'Consolas', 'Liberation Mono', monospace;
+
+  /* Dimensiones y movimiento */
+  --radius: 8px;
+  --radius-sm: 5px;
+  --radius-pill: 999px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.40);
+  --transition: 0.2s ease;
+  --max-width: 1200px;
+  --header-height: 72px;
+}

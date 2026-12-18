@@ -1,0 +1,16 @@
+/* --------------------------------------------------------------
+   portafolio v2 — Utilidades
+-------------------------------------------------------------- */
+@layer utilities;
+
+.text-center {
+  text-align: center;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.nowrap {
+  white-space: nowrap;
+}

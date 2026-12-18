@@ -1,0 +1,258 @@
+/* --------------------------------------------------------------
+   portafolio v2 — Layout (cabecera, hero, secciones, rejillas)
+-------------------------------------------------------------- */
+@layer components;
+
+/* ---------- cabecera ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-body);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+  height: var(--header-height);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-right: 1.25rem;
+}
+
+.brand-accent {
+  color: var(--color-accent);
+}
+
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-bg-body);
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.menu-btn {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-body);
+  color: var(--color-text);
+  font-size: 0.8125rem;
+}
+
+.menu-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.site-nav {
+  align-self: center;
+}
+
+.site-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  padding: 0.4rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--color-text);
+  border-bottom-color: var(--color-accent);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: 1rem;
+  flex-wrap: nowrap;
+}
+
+.header-actions .btn {
+  white-space: nowrap;
+}
+
+/* Espaciado del header para 100% y 120% de zoom */
+.header-inner {
+  padding: 0 1.25rem;
+  gap: 1rem;
+}
+
+.header-actions {
+  gap: 0.875rem;
+}
+
+.brand {
+  margin-right: 1.5rem;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  padding: 5.5rem 1rem 4rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 3rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.hero-kicker {
+  margin-bottom: 0.75rem;
+}
+
+.hero-sub {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-accent);
+  margin: 0 0 1rem;
+  letter-spacing: 0.05em;
+}
+
+.hero-lead {
+  font-size: 1.0625rem;
+  color: var(--color-text-muted);
+  max-width: 46ch;
+  margin-bottom: 0;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: 1.5rem;
+}
+
+/* ---------- secciones genéricas ---------- */
+.section {
+  padding: 4.5rem 0 3.5rem;
+}
+
+.section-wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.section-head {
+  margin-bottom: 3rem;
+}
+
+.section-head h2 {
+  margin-bottom: 0.5rem;
+}
+
+.section-dek {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  max-width: 60ch;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 768px) {
+  .menu-btn {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    position: absolute;
+    inset: 72px 0 0 0;
+    background: var(--color-bg-body);
+    border: 1px solid var(--color-border);
+    border-top: 0;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+
+  .site-nav ul {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 1rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .site-nav ul.nav--open {
+    display: flex;
+  }
+
+  .site-nav a {
+    display: block;
+    padding: 0.625rem 0;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-detail {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .detail-media {
+    height: 160px;
+  }
+
+  .chip {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.7rem;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
