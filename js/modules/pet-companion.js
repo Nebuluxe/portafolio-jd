@@ -1,8 +1,3 @@
-/* --------------------------------------------------------------
-   portafolio v3.0 — Mascotas interactivas: Kuki y Hashi
-   Waypoints en escena (comedero, arenero, escritorio, piso)
--------------------------------------------------------------- */
-
 const STATE_ASSET_MAP = {
   kuki: {
     idle: 'img/pet/kuki/idle.png',
@@ -11,7 +6,6 @@ const STATE_ASSET_MAP = {
     grooming: 'img/pet/kuki/grooming.png',
     stretch: 'img/pet/kuki/stretch.png',
     sleep: 'img/pet/kuki/sleep.png',
-    // Si agregas img/pet/kuki/eat.png en el futuro, cambia esta línea:
     eat: 'img/pet/kuki/eat.png',
     sandbox: 'img/pet/kuki/sandbox.png'
   },
@@ -22,29 +16,51 @@ const STATE_ASSET_MAP = {
     grooming: 'img/pet/hashi/grooming.png',
     stretch: 'img/pet/hashi/stretch.png',
     sleep: 'img/pet/hashi/sleep.png',
-    // Si agregas img/pet/hashi/eat.png en el futuro, cambia esta línea:
     eat: 'img/pet/hashi/eat.png',
     sandbox: 'img/pet/hashi/sandbox.png'
   }
 };
 
-/*
-  Waypoints en coordenadas base (desktop --pet-scale: 1) relativas
-  a la posición inicial de cada gato en .pet-companion.
-  x negativo = izquierda, y negativo = arriba (hacia el escritorio).
-*/
+const PROP_TARGETS = {
+  food: {
+    selector: '.pet__desk_plate',
+    anchorX: 0.42,
+    anchorY: 0.78,
+    offsetX: 38,
+    offsetY: 12,
+    faceDir: -1
+  },
+  water: {
+    selector: '.pet__desk_plate',
+    anchorX: 0.68,
+    anchorY: 0.56,
+    offsetX: 36,
+    offsetY: 14,
+    faceDir: -1
+  },
+  sandbox: {
+    selector: '.pet__desk_sand_box',
+    anchorX: 0.48,
+    anchorY: 0.72,
+    offsetX: 0,
+    offsetY: 4,
+    faceDir: -1
+  }
+};
+
 const PET_CONFIG = {
   kuki: {
-    speed: 68, // px/seg (más inquieto)
+    speed: 68,
     yOffset: 0,
     spots: {
-      home:    { x: 0,    y: 0,   faceDir: 1,  actions: ['idle', 'grooming', 'stretch', 'jump', 'sleep'] },
-      floor:   { x: -55,  y: -14, faceDir: -1, actions: ['idle', 'stretch', 'jump', 'grooming'] },
-      desk:    { x: -18,  y: -44, faceDir: -1, actions: ['idle', 'jump', 'stretch'] },
-      plates:  { x: -115, y: -32, faceDir: -1, actions: ['eat'], desktopOnly: true },
-      sandbox: { x: -205, y: 6,   faceDir: -1, actions: ['sandbox'], desktopOnly: true }
+      home:    { x: 0,   y: 0,   faceDir: 1,  actions: ['idle', 'grooming', 'stretch', 'jump', 'sleep'] },
+      floor:   { x: -55, y: -14, faceDir: -1, actions: ['idle', 'stretch', 'jump', 'grooming'] },
+      desk:    { x: -18, y: -44, faceDir: -1, actions: ['idle', 'jump', 'stretch'] },
+      food:    { prop: 'food',    actions: ['eat'],     desktopOnly: true },
+      water:   { prop: 'water',   actions: ['eat'],     desktopOnly: true },
+      sandbox: { prop: 'sandbox', actions: ['sandbox'], desktopOnly: true }
     },
-    spotWeights: { home: 24, floor: 20, desk: 20, plates: 22, sandbox: 14 },
+    spotWeights: { home: 22, floor: 18, desk: 18, food: 16, water: 12, sandbox: 14 },
     durations: {
       idle:     [2600, 5200],
       jump:     [1200, 2200],
@@ -52,20 +68,21 @@ const PET_CONFIG = {
       stretch:  [1800, 2800],
       sleep:    [6500, 11000],
       eat:      [3500, 5500],
-      sandbox:  [2600, 4000]
+      sandbox:  [2800, 4200]
     }
   },
   hashi: {
-    speed: 52, // px/seg (más tranquila)
+    speed: 52,
     yOffset: -1,
     spots: {
-      home:    { x: 0,    y: 0,   faceDir: -1, actions: ['idle', 'sleep', 'grooming', 'stretch'] },
-      floor:   { x: -42,  y: -12, faceDir: -1, actions: ['sleep', 'grooming', 'idle'] },
-      desk:    { x: -62,  y: -46, faceDir: -1, actions: ['sleep', 'idle', 'grooming'] },
-      plates:  { x: -222, y: -32, faceDir: -1, actions: ['eat'], desktopOnly: true },
-      sandbox: { x: -312, y: 6,   faceDir: -1, actions: ['sandbox'], desktopOnly: true }
+      home:    { x: 0,   y: 0,   faceDir: -1, actions: ['idle', 'sleep', 'grooming', 'stretch'] },
+      floor:   { x: -42, y: -12, faceDir: -1, actions: ['sleep', 'grooming', 'idle'] },
+      desk:    { x: -62, y: -46, faceDir: -1, actions: ['sleep', 'idle', 'grooming'] },
+      food:    { prop: 'food',    actions: ['eat'],     desktopOnly: true },
+      water:   { prop: 'water',   actions: ['eat'],     desktopOnly: true },
+      sandbox: { prop: 'sandbox', actions: ['sandbox'], desktopOnly: true }
     },
-    spotWeights: { home: 34, floor: 22, desk: 18, plates: 18, sandbox: 8 },
+    spotWeights: { home: 30, floor: 20, desk: 16, food: 14, water: 10, sandbox: 10 },
     durations: {
       idle:     [3500, 7000],
       jump:     [1000, 1600],
@@ -73,7 +90,7 @@ const PET_CONFIG = {
       stretch:  [2200, 3400],
       sleep:    [7500, 13000],
       eat:      [3800, 6000],
-      sandbox:  [2500, 3800]
+      sandbox:  [2600, 4000]
     }
   }
 };
@@ -88,8 +105,11 @@ export function initPetCompanion() {
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pets = {};
-  // Evita que ambos ocupen al mismo tiempo el comedero o el arenero
-  const exclusiveSpots = new Set(['plates', 'sandbox']);
+  const exclusiveGroups = {
+    food: 'plates',
+    water: 'plates',
+    sandbox: 'sandbox'
+  };
 
   function getScale() {
     if (!stage) return 1;
@@ -117,6 +137,39 @@ export function initPetCompanion() {
     return entries[entries.length - 1][0];
   }
 
+  function resolveSpotCoordinates(s, spotKey) {
+    const scale = getScale();
+    const spot = s.cfg.spots[spotKey];
+
+    if (spot.prop && PROP_TARGETS[spot.prop]) {
+      const targetCfg = PROP_TARGETS[spot.prop];
+      const propEl = stage ? stage.querySelector(targetCfg.selector) : document.querySelector(targetCfg.selector);
+
+      if (propEl && propEl.offsetWidth > 0 && propEl.offsetHeight > 0) {
+        const propRect = propEl.getBoundingClientRect();
+        const petRect = s.el.getBoundingClientRect();
+
+        const homeCenterX = (petRect.left - s.x) + petRect.width / 2;
+        const homeBottomY = petRect.bottom - s.y;
+
+        const targetCenterX = propRect.left + propRect.width * targetCfg.anchorX + targetCfg.offsetX * scale;
+        const targetBottomY = propRect.top + propRect.height * targetCfg.anchorY + targetCfg.offsetY * scale;
+
+        return {
+          x: Math.round(targetCenterX - homeCenterX),
+          y: Math.round(targetBottomY - homeBottomY),
+          faceDir: targetCfg.faceDir
+        };
+      }
+    }
+
+    return {
+      x: Math.round((spot.x || 0) * scale),
+      y: Math.round(((spot.y || 0) + s.cfg.yOffset) * scale),
+      faceDir: spot.faceDir ?? s.dir
+    };
+  }
+
   function applyVisualState(s, stateName, faceDir) {
     const targetSrc = s.assets[stateName] || s.assets.idle;
     s.sprite.onerror = () => { s.sprite.src = s.assets.idle; };
@@ -138,19 +191,23 @@ export function initPetCompanion() {
     }
   }
 
+  function isGroupOccupiedByOther(gender, spotKey) {
+    const group = exclusiveGroups[spotKey];
+    if (!group) return false;
+    const other = Object.values(pets).find((p) => p.gender !== gender);
+    if (!other) return false;
+    return exclusiveGroups[other.spotKey] === group || exclusiveGroups[other.targetSpotKey] === group;
+  }
+
   function scheduleNextDecision(gender) {
     const s = pets[gender];
     if (!s || reduceMotion || document.hidden) return;
 
     const compact = isCompactViewport();
-    const other = Object.values(pets).find((p) => p.gender !== gender);
-
     const availableSpots = Object.keys(s.cfg.spots).filter((spotKey) => {
       const spot = s.cfg.spots[spotKey];
       if (compact && spot.desktopOnly) return false;
-      if (exclusiveSpots.has(spotKey) && other && (other.spotKey === spotKey || other.targetSpotKey === spotKey)) {
-        return false;
-      }
+      if (isGroupOccupiedByOther(gender, spotKey)) return false;
       return true;
     });
 
@@ -167,12 +224,9 @@ export function initPetCompanion() {
     clearTimer(s);
 
     const scale = getScale();
-    const spot = s.cfg.spots[spotKey];
-    const targetX = Math.round(spot.x * scale);
-    const targetY = Math.round((spot.y + s.cfg.yOffset) * scale);
-
-    const dx = targetX - s.x;
-    const dy = targetY - s.y;
+    const coords = resolveSpotCoordinates(s, spotKey);
+    const dx = coords.x - s.x;
+    const dy = coords.y - s.y;
     const dist = Math.hypot(dx, dy);
 
     s.targetSpotKey = spotKey;
@@ -183,20 +237,20 @@ export function initPetCompanion() {
 
       applyVisualState(s, 'walk', walkDir);
       s.el.style.setProperty('--pet-move-ms', `${moveMs}ms`);
-      s.el.style.setProperty('--pet-x', `${targetX}px`);
-      s.el.style.setProperty('--pet-y', `${targetY}px`);
-      s.x = targetX;
-      s.y = targetY;
+      s.el.style.setProperty('--pet-x', `${coords.x}px`);
+      s.el.style.setProperty('--pet-y', `${coords.y}px`);
+      s.x = coords.x;
+      s.y = coords.y;
 
       s.timer = setTimeout(() => {
-        arriveAndAct(gender, spotKey, actionName);
+        arriveAndAct(gender, spotKey, actionName, coords.faceDir);
       }, moveMs);
     } else {
-      arriveAndAct(gender, spotKey, actionName);
+      arriveAndAct(gender, spotKey, actionName, coords.faceDir);
     }
   }
 
-  function arriveAndAct(gender, spotKey, actionName) {
+  function arriveAndAct(gender, spotKey, actionName, faceDir) {
     const s = pets[gender];
     if (!s) return;
 
@@ -204,8 +258,7 @@ export function initPetCompanion() {
     s.targetSpotKey = null;
     s.el.style.setProperty('--pet-move-ms', '0ms');
 
-    const spot = s.cfg.spots[spotKey];
-    applyVisualState(s, actionName, spot.faceDir);
+    applyVisualState(s, actionName, faceDir);
 
     const [min, max] = s.cfg.durations[actionName] || [2500, 5000];
     s.timer = setTimeout(() => {
@@ -257,14 +310,13 @@ export function initPetCompanion() {
   function handleResize() {
     if (isCompactViewport()) {
       Object.values(pets).forEach((s) => {
-        if (s.spotKey === 'plates' || s.spotKey === 'sandbox' || s.targetSpotKey === 'plates' || s.targetSpotKey === 'sandbox') {
+        if (exclusiveGroups[s.spotKey] || exclusiveGroups[s.targetSpotKey]) {
           moveToAndAct(s.gender, 'home', 'idle');
         }
       });
     }
   }
 
-  // Arranque escalonado para que no cambien de estado al mismo segundo
   Object.values(pets).forEach((s, idx) => {
     s.timer = setTimeout(() => {
       scheduleNextDecision(s.gender);
