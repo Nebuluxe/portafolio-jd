@@ -1,3 +1,10 @@
+/* --------------------------------------------------------------
+   portafolio v3.1 — Mascotas interactivas: Kuki y Hashi
+   - Kuki duerme exclusivamente en la cama azul (bedKuki)
+   - Hashi duerme exclusivamente en la cama rosa (bedHashi)
+   - Coordenadas calculadas contra el DOM real sin drift
+-------------------------------------------------------------- */
+
 const STATE_ASSET_MAP = {
   kuki: {
     idle: 'img/pet/kuki/idle.png',
@@ -21,6 +28,13 @@ const STATE_ASSET_MAP = {
   }
 };
 
+/*
+  Anclas relativas (0 a 1) sobre el bounding box real de cada prop:
+  - food / water: plato naranja (izq.) y plato azul (der.) en .pet__desk_plate
+  - sandbox: centro interior del arenero en .pet__desk_sand_box
+  - bedHashi: cama rosa (mitad izquierda/superior de .pet__desk_beds)
+  - bedKuki: cama azul (mitad derecha/inferior de .pet__desk_beds)
+*/
 const PROP_TARGETS = {
   food: {
     selector: '.pet__desk_plate',
@@ -45,6 +59,22 @@ const PROP_TARGETS = {
     offsetX: 0,
     offsetY: 4,
     faceDir: -1
+  },
+  bedHashi: {
+    selector: '.pet__desk_beds',
+    anchorX: 0.28,
+    anchorY: 0.66,
+    offsetX: 0,
+    offsetY: 4,
+    faceDir: 1
+  },
+  bedKuki: {
+    selector: '.pet__desk_beds',
+    anchorX: 0.74,
+    anchorY: 0.84,
+    offsetX: 0,
+    offsetY: 4,
+    faceDir: -1
   }
 };
 
@@ -53,20 +83,21 @@ const PET_CONFIG = {
     speed: 68,
     yOffset: 0,
     spots: {
-      home:    { x: 0,   y: 0,   faceDir: 1,  actions: ['idle', 'grooming', 'stretch', 'jump', 'sleep'] },
-      floor:   { x: -55, y: -14, faceDir: -1, actions: ['idle', 'stretch', 'jump', 'grooming'] },
-      desk:    { x: -18, y: -44, faceDir: -1, actions: ['idle', 'jump', 'stretch'] },
+      home:    { x: 0,   y: 0,   faceDir: 1,  actions: ['idle', 'grooming', 'stretch', 'jump'] },
+      floor:   { x: -30, y: -12, faceDir: -1, actions: ['idle', 'stretch', 'jump', 'grooming'] },
+      desk:    { x: 55,  y: -52, faceDir: -1, actions: ['idle', 'jump', 'stretch'] },
       food:    { prop: 'food',    actions: ['eat'],     desktopOnly: true },
       water:   { prop: 'water',   actions: ['eat'],     desktopOnly: true },
-      sandbox: { prop: 'sandbox', actions: ['sandbox'], desktopOnly: true }
+      sandbox: { prop: 'sandbox', actions: ['sandbox'], desktopOnly: true },
+      bed:     { prop: 'bedKuki', actions: ['sleep'],   desktopOnly: true }
     },
-    spotWeights: { home: 22, floor: 18, desk: 18, food: 16, water: 12, sandbox: 14 },
+    spotWeights: { home: 18, floor: 16, desk: 14, food: 14, water: 10, sandbox: 10, bed: 18 },
     durations: {
-      idle:     [2600, 5200],
+      idle:     [2600, 5000],
       jump:     [1200, 2200],
       grooming: [2400, 4200],
       stretch:  [1800, 2800],
-      sleep:    [6500, 11000],
+      sleep:    [7500, 12500],
       eat:      [3500, 5500],
       sandbox:  [2800, 4200]
     }
@@ -75,20 +106,21 @@ const PET_CONFIG = {
     speed: 52,
     yOffset: -1,
     spots: {
-      home:    { x: 0,   y: 0,   faceDir: -1, actions: ['idle', 'sleep', 'grooming', 'stretch'] },
-      floor:   { x: -42, y: -12, faceDir: -1, actions: ['sleep', 'grooming', 'idle'] },
-      desk:    { x: -62, y: -46, faceDir: -1, actions: ['sleep', 'idle', 'grooming'] },
-      food:    { prop: 'food',    actions: ['eat'],     desktopOnly: true },
-      water:   { prop: 'water',   actions: ['eat'],     desktopOnly: true },
-      sandbox: { prop: 'sandbox', actions: ['sandbox'], desktopOnly: true }
+      home:    { x: 0,   y: 0,   faceDir: -1, actions: ['idle', 'grooming', 'stretch'] },
+      floor:   { x: -24, y: -10, faceDir: -1, actions: ['grooming', 'idle', 'stretch'] },
+      desk:    { x: 18,  y: -50, faceDir: -1, actions: ['idle', 'grooming'] },
+      food:    { prop: 'food',     actions: ['eat'],     desktopOnly: true },
+      water:   { prop: 'water',    actions: ['eat'],     desktopOnly: true },
+      sandbox: { prop: 'sandbox',  actions: ['sandbox'], desktopOnly: true },
+      bed:     { prop: 'bedHashi', actions: ['sleep'],   desktopOnly: true }
     },
-    spotWeights: { home: 30, floor: 20, desk: 16, food: 14, water: 10, sandbox: 10 },
+    spotWeights: { home: 20, floor: 14, desk: 12, food: 12, water: 8, sandbox: 8, bed: 26 },
     durations: {
-      idle:     [3500, 7000],
+      idle:     [3200, 6500],
       jump:     [1000, 1600],
       grooming: [3000, 5000],
       stretch:  [2200, 3400],
-      sleep:    [7500, 13000],
+      sleep:    [9000, 15000],
       eat:      [3800, 6000],
       sandbox:  [2600, 4000]
     }
@@ -105,6 +137,8 @@ export function initPetCompanion() {
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pets = {};
+
+  // Solo comedero y arenero son exclusivos; cada gato tiene su propia cama
   const exclusiveGroups = {
     food: 'plates',
     water: 'plates',
@@ -137,20 +171,29 @@ export function initPetCompanion() {
     return entries[entries.length - 1][0];
   }
 
+  function getVisiblePropEl(propKey) {
+    const targetCfg = PROP_TARGETS[propKey];
+    if (!targetCfg) return null;
+    const el = stage ? stage.querySelector(targetCfg.selector) : document.querySelector(targetCfg.selector);
+    if (!el || el.offsetWidth === 0 || el.offsetHeight === 0) return null;
+    return el;
+  }
+
   function resolveSpotCoordinates(s, spotKey) {
     const scale = getScale();
     const spot = s.cfg.spots[spotKey];
 
     if (spot.prop && PROP_TARGETS[spot.prop]) {
       const targetCfg = PROP_TARGETS[spot.prop];
-      const propEl = stage ? stage.querySelector(targetCfg.selector) : document.querySelector(targetCfg.selector);
+      const propEl = getVisiblePropEl(spot.prop);
 
-      if (propEl && propEl.offsetWidth > 0 && propEl.offsetHeight > 0) {
+      if (propEl) {
         const propRect = propEl.getBoundingClientRect();
-        const petRect = s.el.getBoundingClientRect();
+        const containerRect = container.getBoundingClientRect();
 
-        const homeCenterX = (petRect.left - s.x) + petRect.width / 2;
-        const homeBottomY = petRect.bottom - s.y;
+        // Posición base sin transform (inmune a transiciones en curso)
+        const homeCenterX = containerRect.left + s.el.offsetLeft + s.el.offsetWidth / 2;
+        const homeBottomY = containerRect.top + s.el.offsetTop + s.el.offsetHeight;
 
         const targetCenterX = propRect.left + propRect.width * targetCfg.anchorX + targetCfg.offsetX * scale;
         const targetBottomY = propRect.top + propRect.height * targetCfg.anchorY + targetCfg.offsetY * scale;
@@ -207,14 +250,21 @@ export function initPetCompanion() {
     const availableSpots = Object.keys(s.cfg.spots).filter((spotKey) => {
       const spot = s.cfg.spots[spotKey];
       if (compact && spot.desktopOnly) return false;
+      if (spot.prop && !getVisiblePropEl(spot.prop)) return false;
       if (isGroupOccupiedByOther(gender, spotKey)) return false;
       return true;
     });
 
     const nextSpotKey = pickWeighted(s.cfg.spotWeights, availableSpots);
     const spot = s.cfg.spots[nextSpotKey];
-    const nextAction = spot.actions[randInt(0, spot.actions.length - 1)];
+    let actions = spot.actions;
 
+    // En móvil compacto (sin camas visibles), permite dormir ocasionalmente en home
+    if (compact && nextSpotKey === 'home') {
+      actions = [...actions, 'sleep'];
+    }
+
+    const nextAction = actions[randInt(0, actions.length - 1)];
     moveToAndAct(gender, nextSpotKey, nextAction);
   }
 
@@ -307,14 +357,25 @@ export function initPetCompanion() {
     }
   }
 
+  let resizeTimer = null;
   function handleResize() {
-    if (isCompactViewport()) {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
       Object.values(pets).forEach((s) => {
-        if (exclusiveGroups[s.spotKey] || exclusiveGroups[s.targetSpotKey]) {
+        const spot = s.cfg.spots[s.spotKey];
+        if (isCompactViewport() && spot && spot.desktopOnly) {
           moveToAndAct(s.gender, 'home', 'idle');
+        } else if (spot && spot.prop && getVisiblePropEl(spot.prop)) {
+          // Recalcula posición exacta sobre el prop tras redimensionar
+          const coords = resolveSpotCoordinates(s, s.spotKey);
+          s.el.style.setProperty('--pet-move-ms', '0ms');
+          s.el.style.setProperty('--pet-x', `${coords.x}px`);
+          s.el.style.setProperty('--pet-y', `${coords.y}px`);
+          s.x = coords.x;
+          s.y = coords.y;
         }
       });
-    }
+    }, 150);
   }
 
   Object.values(pets).forEach((s, idx) => {
@@ -328,6 +389,7 @@ export function initPetCompanion() {
 
   return {
     destroy: () => {
+      clearTimeout(resizeTimer);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('resize', handleResize);
       Object.values(pets).forEach((s) => clearTimer(s));

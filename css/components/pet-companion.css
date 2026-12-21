@@ -1,14 +1,14 @@
 /* --------------------------------------------------------------
-   portafolio v3.0 — Escena interactiva + Mascotas: Kuki y Hashi
-   Caminata fluida hacia props + responsive proporcional sin solapes
+   portafolio v3.1 — Escena interactiva + Mascotas: Kuki y Hashi
+   Camas dedicadas (azul Kuki / rosa Hashi) + responsive limpio
 -------------------------------------------------------------- */
 @layer components {
   .pet-stage {
     --pet-scale: 1;
-    --pet-right: 20px;
-    --pet-bottom: calc(20px + env(safe-area-inset-bottom));
-    --kuki-size: 116px;
-    --hashi-size: 104px;
+    --pet-right: 195px;
+    --pet-bottom: calc(18px + env(safe-area-inset-bottom));
+    --kuki-size: 112px;
+    --hashi-size: 100px;
     --pet-gap: 8px;
 
     position: fixed;
@@ -65,6 +65,7 @@
   .pet__desk_plant,
   .pet__desk_sand_box,
   .pet__desk_plate,
+  .pet__desk_beds,
   .pet__desk_trash,
   .pet__desk_coffee {
     position: absolute;
@@ -116,6 +117,14 @@
     bottom: calc(-15px * var(--pet-scale) + env(safe-area-inset-bottom));
   }
 
+  /* Camas de Kuki (azul, der.) y Hashi (rosa, izq.) */
+  .pet__desk_beds {
+    z-index: 4;
+    width: calc(190px * var(--pet-scale));
+    right: calc(10px * var(--pet-scale));
+    bottom: calc(2px * var(--pet-scale) + env(safe-area-inset-bottom));
+  }
+
   /* ---------- contenedor de mascotas ---------- */
   .pet-companion {
     position: absolute;
@@ -143,12 +152,12 @@
     will-change: transform;
   }
 
-  /* Indicador mínimo de sueño (sin burbujas invasivas) */
+  /* Indicador mínimo de sueño */
   .pet[data-state="sleep"]::after {
     content: "z";
     position: absolute;
-    top: 12%;
-    right: 18%;
+    top: 14%;
+    right: 20%;
     font-family: monospace;
     font-size: 13px;
     font-weight: 700;
@@ -192,8 +201,8 @@
     height: var(--hashi-size);
   }
 
-  /* Alineación de suelo por estado */
-  .pet--kuki .pet__sprite--sleep    { --pet-sleep-offset: 4px; }
+  /* Alineación de suelo y encaje en cama por estado */
+  .pet--kuki .pet__sprite--sleep    { --pet-sleep-offset: 2px; }
   .pet--hashi .pet__sprite--sleep   { --pet-sleep-offset: 0px; }
   .pet--kuki .pet__sprite--grooming { --pet-sleep-offset: 2px; }
   .pet--hashi .pet__sprite--grooming { --pet-sleep-offset: -2px; }
@@ -204,13 +213,14 @@
   @media (max-width: 1023px) {
     .pet-stage {
       --pet-scale: 0.72;
-      --kuki-size: 90px;
-      --hashi-size: 80px;
+      --pet-right: 145px;
+      --kuki-size: 86px;
+      --hashi-size: 76px;
       --pet-gap: 6px;
     }
   }
 
-  /* ---------- móvil: usa --pet-scale sin encimar props ---------- */
+  /* ---------- móvil: compacta sin invadir CTA ni terminal ---------- */
   @media (max-width: 768px) {
     .pet-stage {
       --pet-scale: 0.46;
@@ -221,9 +231,9 @@
       --pet-gap: 6px;
     }
 
-    /* Oculta el piso y el arenero lejano para no invadir CTA ni terminal */
     .pet__floor_scene,
-    .pet__desk_sand_box {
+    .pet__desk_sand_box,
+    .pet__desk_beds {
       display: none;
     }
   }
@@ -233,6 +243,7 @@
     .pet__desk_scene,
     .pet__desk_plant,
     .pet__desk_plate,
+    .pet__desk_beds,
     .pet__desk_sand_box,
     .pet__desk_trash,
     .pet__desk_coffee {
@@ -293,15 +304,16 @@
 
   .pet__sprite--sleep {
     animation: pet-sleep 2.4s steps(3) infinite alternate;
+    transform-origin: center bottom;
   }
 
   @keyframes pet-sleep {
-    0%   { transform: translate3d(0, var(--pet-sleep-offset, 0px), 0) scale(1); opacity: 0.94; }
-    50%  { transform: translate3d(0, calc(var(--pet-sleep-offset, 0px) - 1px), 0) scale(0.99); opacity: 0.86; }
-    100% { transform: translate3d(0, var(--pet-sleep-offset, 0px), 0) scale(1); opacity: 0.94; }
+    0%   { transform: translate3d(0, var(--pet-sleep-offset, 0px), 0) scale(0.86); opacity: 0.96; }
+    50%  { transform: translate3d(0, calc(var(--pet-sleep-offset, 0px) - 1px), 0) scale(0.85); opacity: 0.9; }
+    100% { transform: translate3d(0, var(--pet-sleep-offset, 0px), 0) scale(0.86); opacity: 0.96; }
   }
 
-  /* Interacción: comiendo en los platos */
+  /* Interacción: comiendo/tomando agua en los platos */
   .pet__sprite--eat {
     animation: pet-eat 0.55s steps(2) infinite alternate;
   }
@@ -311,7 +323,7 @@
     100% { transform: translate3d(0, 4px, 0) rotate(5deg); }
   }
 
-  /* Interacción: escarbando/visitando el arenero */
+  /* Interacción: usando el arenero */
   .pet__sprite--sandbox {
     animation: pet-sandbox 0.45s steps(2) infinite alternate;
   }
