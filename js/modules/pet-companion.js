@@ -1,42 +1,7 @@
 /* --------------------------------------------------------------
-   portafolio v2.6 — Mascotas pixel art: Kuki y Hashi
-   Contrato unificado de clases, ritmo fluido, alineación de suelo.
+   portafolio v3.0 — Mascotas interactivas: Kuki y Hashi
+   Waypoints en escena (comedero, arenero, escritorio, piso)
 -------------------------------------------------------------- */
-
-const PET_CONFIG = {
-  kuki: {
-    states: ['idle', 'walk', 'jump', 'grooming', 'stretch', 'sleep'],
-    weights: { idle: 20, walk: 30, jump: 25, sleep: 10, stretch: 10, grooming: 5 },
-    durations: {
-      idle: [3000, 7000],
-      walk: [800, 1500],
-      jump: [600, 1200],
-      sleep: [6000, 12000],
-      stretch: [1200, 2000],
-      grooming: [2000, 4000]
-    },
-    moveRange: [-36, 0],   // Kuki: translate3d X acotado (-36px a 0px)
-    yOffset: 0             // offset Y base para Kuki (suelo común)
-  },
-  hashi: {
-    states: ['idle', 'sleep', 'grooming', 'stretch', 'walk'],
-    weights: { idle: 35, sleep: 30, grooming: 15, stretch: 10, walk: 10 },
-    durations: {
-      idle: [4000, 9000],
-      sleep: [5000, 11000],
-      grooming: [2500, 4500],
-      stretch: [2000, 3000],
-      walk: [1000, 2000]
-    },
-    moveRange: [-24, 0],   // Hashi: translate3d X acotado (-24px a 0px)
-    yOffset: -1            // Hashi tiene offset Y base ligeramente distinto
-  }
-};
-
-// Contrato unificado:
-// - data-state="idle|walk|jump|grooming|stretch|sleep" en el elemento .pet
-// - Clases .pet__sprite--<estado> en el <img> controlan la animación
-// - El JS cambia el atributo src real con fallback onerror a idle.png
 
 const STATE_ASSET_MAP = {
   kuki: {
@@ -45,7 +10,10 @@ const STATE_ASSET_MAP = {
     jump: 'img/pet/kuki/jump.png',
     grooming: 'img/pet/kuki/grooming.png',
     stretch: 'img/pet/kuki/stretch.png',
-    sleep: 'img/pet/kuki/sleep.png'
+    sleep: 'img/pet/kuki/sleep.png',
+    // Si agregas img/pet/kuki/eat.png en el futuro, cambia esta línea:
+    eat: 'img/pet/kuki/eat.png',
+    sandbox: 'img/pet/kuki/sandbox.png'
   },
   hashi: {
     idle: 'img/pet/hashi/idle.png',
@@ -53,20 +21,197 @@ const STATE_ASSET_MAP = {
     jump: 'img/pet/hashi/jump.png',
     grooming: 'img/pet/hashi/grooming.png',
     stretch: 'img/pet/hashi/stretch.png',
-    sleep: 'img/pet/hashi/sleep.png'
+    sleep: 'img/pet/hashi/sleep.png',
+    // Si agregas img/pet/hashi/eat.png en el futuro, cambia esta línea:
+    eat: 'img/pet/hashi/eat.png',
+    sandbox: 'img/pet/hashi/sandbox.png'
+  }
+};
+
+/*
+  Waypoints en coordenadas base (desktop --pet-scale: 1) relativas
+  a la posición inicial de cada gato en .pet-companion.
+  x negativo = izquierda, y negativo = arriba (hacia el escritorio).
+*/
+const PET_CONFIG = {
+  kuki: {
+    speed: 68, // px/seg (más inquieto)
+    yOffset: 0,
+    spots: {
+      home:    { x: 0,    y: 0,   faceDir: 1,  actions: ['idle', 'grooming', 'stretch', 'jump', 'sleep'] },
+      floor:   { x: -55,  y: -14, faceDir: -1, actions: ['idle', 'stretch', 'jump', 'grooming'] },
+      desk:    { x: -18,  y: -44, faceDir: -1, actions: ['idle', 'jump', 'stretch'] },
+      plates:  { x: -115, y: -32, faceDir: -1, actions: ['eat'], desktopOnly: true },
+      sandbox: { x: -205, y: 6,   faceDir: -1, actions: ['sandbox'], desktopOnly: true }
+    },
+    spotWeights: { home: 24, floor: 20, desk: 20, plates: 22, sandbox: 14 },
+    durations: {
+      idle:     [2600, 5200],
+      jump:     [1200, 2200],
+      grooming: [2400, 4200],
+      stretch:  [1800, 2800],
+      sleep:    [6500, 11000],
+      eat:      [3500, 5500],
+      sandbox:  [2600, 4000]
+    }
+  },
+  hashi: {
+    speed: 52, // px/seg (más tranquila)
+    yOffset: -1,
+    spots: {
+      home:    { x: 0,    y: 0,   faceDir: -1, actions: ['idle', 'sleep', 'grooming', 'stretch'] },
+      floor:   { x: -42,  y: -12, faceDir: -1, actions: ['sleep', 'grooming', 'idle'] },
+      desk:    { x: -62,  y: -46, faceDir: -1, actions: ['sleep', 'idle', 'grooming'] },
+      plates:  { x: -222, y: -32, faceDir: -1, actions: ['eat'], desktopOnly: true },
+      sandbox: { x: -312, y: 6,   faceDir: -1, actions: ['sandbox'], desktopOnly: true }
+    },
+    spotWeights: { home: 34, floor: 22, desk: 18, plates: 18, sandbox: 8 },
+    durations: {
+      idle:     [3500, 7000],
+      jump:     [1000, 1600],
+      grooming: [3000, 5000],
+      stretch:  [2200, 3400],
+      sleep:    [7500, 13000],
+      eat:      [3800, 6000],
+      sandbox:  [2500, 3800]
+    }
   }
 };
 
 export function initPetCompanion() {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stage = document.querySelector('.pet-stage');
   const container = document.querySelector('.pet-companion');
-
   if (!container) return;
 
   const petEls = container.querySelectorAll('.pet');
   if (petEls.length === 0) return;
 
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pets = {};
+  // Evita que ambos ocupen al mismo tiempo el comedero o el arenero
+  const exclusiveSpots = new Set(['plates', 'sandbox']);
+
+  function getScale() {
+    if (!stage) return 1;
+    const val = parseFloat(getComputedStyle(stage).getPropertyValue('--pet-scale'));
+    return Number.isFinite(val) && val > 0 ? val : 1;
+  }
+
+  function isCompactViewport() {
+    return window.innerWidth <= 768;
+  }
+
+  function randInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function pickWeighted(weights, allowedKeys) {
+    const entries = Object.entries(weights).filter(([k]) => allowedKeys.includes(k));
+    const total = entries.reduce((sum, [, w]) => sum + w, 0);
+    if (total <= 0) return allowedKeys[0] || 'home';
+    let r = Math.random() * total;
+    for (const [key, w] of entries) {
+      r -= w;
+      if (r <= 0) return key;
+    }
+    return entries[entries.length - 1][0];
+  }
+
+  function applyVisualState(s, stateName, faceDir) {
+    const targetSrc = s.assets[stateName] || s.assets.idle;
+    s.sprite.onerror = () => { s.sprite.src = s.assets.idle; };
+    if (!s.sprite.src.endsWith(targetSrc)) {
+      s.sprite.src = targetSrc;
+    }
+    s.sprite.className = `pet__sprite pet__sprite--${stateName}`;
+    s.el.dataset.state = stateName;
+    if (typeof faceDir === 'number') {
+      s.dir = faceDir;
+      s.el.style.setProperty('--pet-dir', String(faceDir));
+    }
+  }
+
+  function clearTimer(s) {
+    if (s.timer) {
+      clearTimeout(s.timer);
+      s.timer = null;
+    }
+  }
+
+  function scheduleNextDecision(gender) {
+    const s = pets[gender];
+    if (!s || reduceMotion || document.hidden) return;
+
+    const compact = isCompactViewport();
+    const other = Object.values(pets).find((p) => p.gender !== gender);
+
+    const availableSpots = Object.keys(s.cfg.spots).filter((spotKey) => {
+      const spot = s.cfg.spots[spotKey];
+      if (compact && spot.desktopOnly) return false;
+      if (exclusiveSpots.has(spotKey) && other && (other.spotKey === spotKey || other.targetSpotKey === spotKey)) {
+        return false;
+      }
+      return true;
+    });
+
+    const nextSpotKey = pickWeighted(s.cfg.spotWeights, availableSpots);
+    const spot = s.cfg.spots[nextSpotKey];
+    const nextAction = spot.actions[randInt(0, spot.actions.length - 1)];
+
+    moveToAndAct(gender, nextSpotKey, nextAction);
+  }
+
+  function moveToAndAct(gender, spotKey, actionName) {
+    const s = pets[gender];
+    if (!s) return;
+    clearTimer(s);
+
+    const scale = getScale();
+    const spot = s.cfg.spots[spotKey];
+    const targetX = Math.round(spot.x * scale);
+    const targetY = Math.round((spot.y + s.cfg.yOffset) * scale);
+
+    const dx = targetX - s.x;
+    const dy = targetY - s.y;
+    const dist = Math.hypot(dx, dy);
+
+    s.targetSpotKey = spotKey;
+
+    if (dist > 6) {
+      const moveMs = Math.max(550, Math.round((dist / (s.cfg.speed * scale)) * 1000));
+      const walkDir = dx < -2 ? -1 : dx > 2 ? 1 : s.dir;
+
+      applyVisualState(s, 'walk', walkDir);
+      s.el.style.setProperty('--pet-move-ms', `${moveMs}ms`);
+      s.el.style.setProperty('--pet-x', `${targetX}px`);
+      s.el.style.setProperty('--pet-y', `${targetY}px`);
+      s.x = targetX;
+      s.y = targetY;
+
+      s.timer = setTimeout(() => {
+        arriveAndAct(gender, spotKey, actionName);
+      }, moveMs);
+    } else {
+      arriveAndAct(gender, spotKey, actionName);
+    }
+  }
+
+  function arriveAndAct(gender, spotKey, actionName) {
+    const s = pets[gender];
+    if (!s) return;
+
+    s.spotKey = spotKey;
+    s.targetSpotKey = null;
+    s.el.style.setProperty('--pet-move-ms', '0ms');
+
+    const spot = s.cfg.spots[spotKey];
+    applyVisualState(s, actionName, spot.faceDir);
+
+    const [min, max] = s.cfg.durations[actionName] || [2500, 5000];
+    s.timer = setTimeout(() => {
+      scheduleNextDecision(gender);
+    }, randInt(min, max));
+  }
 
   petEls.forEach((petEl) => {
     const gender = petEl.classList.contains('pet--kuki') ? 'kuki' : 'hashi';
@@ -74,133 +219,66 @@ export function initPetCompanion() {
     if (!sprite) return;
 
     const cfg = PET_CONFIG[gender];
-    const assets = STATE_ASSET_MAP[gender];
-
-    // Leer data-state inicial si existe, sino idle
-    const initialState = petEl.dataset.state || 'idle';
-
-    const state = {
+    pets[gender] = {
       gender,
       el: petEl,
       sprite,
-      current: initialState,
-      timer: null,
+      cfg,
+      assets: STATE_ASSET_MAP[gender],
+      spotKey: 'home',
+      targetSpotKey: null,
       x: 0,
-      dir: 1,
-      moveRange: cfg.moveRange,
-      yOffset: cfg.yOffset,
-      weights: cfg.weights,
-      durations: cfg.durations,
-      states: cfg.states,
-      assets,
-      assetQueue: {}  // para preload affidable
+      y: cfg.yOffset,
+      dir: gender === 'kuki' ? 1 : -1,
+      timer: null
     };
 
-    pets[gender] = state;
-
-    // Aplicar estado inicial siguiendo el contrato unificado
-    setState(gender, initialState, /* init */ true);
+    const s = pets[gender];
+    s.el.style.setProperty('--pet-move-ms', '0ms');
+    s.el.style.setProperty('--pet-x', '0px');
+    s.el.style.setProperty('--pet-y', `${s.y}px`);
+    applyVisualState(s, 'idle', s.dir);
   });
 
-  function getRandomDuration(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
-  }
-
-  function weightedRandom(weights) {
-    const total = Object.values(weights).reduce((sum, w) => sum + w, 0);
-    let random = Math.random() * total;
-    for (const [state, weight] of Object.entries(weights)) {
-      random -= weight;
-      if (random <= 0) return state;
-    }
-    return 'idle';
-  }
-
-  function setState(gender, stateName, init = false) {
-    const s = pets[gender];
-    if (!s) return;
-
-    if (!init && s.timer) {
-      clearTimeout(s.timer);
-      s.timer = null;
-    }
-
-    s.current = stateName;
-
-    // === Contrato unificado: cambiar src real con fallback onerror ===
-    const img = s.sprite;
-    const targetSrc = s.assets[stateName] || s.assets.idle;
-
-    // Prevenir errores 404: onerror fallback a idle.png
-    img.onerror = function() {
-      this.src = s.assets.idle;
-    };
-    img.onload = function() {
-      // Imagen cargada correctamente, mantener src
-    };
-    img.src = targetSrc;
-
-    // Aplicar clase de estado en el sprite para keyframes CSS
-    img.className = `pet__sprite pet__sprite--${stateName}`;
-
-    // Actualizar data-state en .pet para contrato CSS/HTML
-    s.el.dataset.state = stateName;
-
-    // Movimiento X aleatorio dentro del rango seguro (solo para walk/jump)
-    if (stateName === 'walk' || stateName === 'jump') {
-      const [minX, maxX] = s.moveRange;
-      // Range asegurado: valores negativos (moverse hacia el centro/izquierda del carril)
-      s.x = Math.floor(Math.random() * (Math.abs(minX) + 1)) + minX; // within [minX, 0]
-      s.dir = minX < 0 ? -1 : 1; // dirección basada en rango
-    } else {
-      // Estados estáticos: X centrado, dirección adelante
-      s.x = 0;
-      s.dir = 1;
-    }
-
-    // Aplicar variables CSS para posición y offset Y
-    s.el.style.setProperty('--pet-x', `${s.x}px`);
-    s.el.style.setProperty('--pet-dir', s.dir.toString());
-    s.el.style.setProperty('--pet-y', `${s.yOffset}px`);
-
-    const [min, max] = s.durations[stateName];
-    const duration = getRandomDuration(min, max);
-
-    s.timer = setTimeout(() => {
-      const nextState = weightedRandom(s.weights);
-      setState(gender, nextState);
-    }, duration);
+  if (reduceMotion) {
+    return { destroy: () => {} };
   }
 
   function handleVisibilityChange() {
     if (document.hidden) {
-      Object.values(pets).forEach((s) => {
-        if (s.timer) {
-          clearTimeout(s.timer);
-          s.timer = null;
-        }
-      });
+      Object.values(pets).forEach((s) => clearTimer(s));
     } else {
-      // Reiniciar estados al volver (volver a idle para coherencia)
-      Object.values(pets).forEach((s) => {
-        setState(s.gender, 'idle');
+      Object.values(pets).forEach((s, i) => {
+        s.timer = setTimeout(() => scheduleNextDecision(s.gender), 800 + i * 900);
       });
     }
   }
 
-  // Iniciar máquinas de estados
-  Object.values(pets).forEach((s) => {
-    setState(s.gender, 'idle');
+  function handleResize() {
+    if (isCompactViewport()) {
+      Object.values(pets).forEach((s) => {
+        if (s.spotKey === 'plates' || s.spotKey === 'sandbox' || s.targetSpotKey === 'plates' || s.targetSpotKey === 'sandbox') {
+          moveToAndAct(s.gender, 'home', 'idle');
+        }
+      });
+    }
+  }
+
+  // Arranque escalonado para que no cambien de estado al mismo segundo
+  Object.values(pets).forEach((s, idx) => {
+    s.timer = setTimeout(() => {
+      scheduleNextDecision(s.gender);
+    }, 1200 + idx * 1400);
   });
 
   document.addEventListener('visibilitychange', handleVisibilityChange);
+  window.addEventListener('resize', handleResize);
 
   return {
     destroy: () => {
       document.removeEventListener('visibilitychange', handleVisibilityChange);
-      Object.values(pets).forEach((s) => {
-        if (s.timer) clearTimeout(s.timer);
-      });
+      window.removeEventListener('resize', handleResize);
+      Object.values(pets).forEach((s) => clearTimer(s));
     }
   };
 }

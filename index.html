@@ -525,21 +525,26 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 
-  <div class="pet__floor_scene"></div>
-  <img class="pet__desk_trash" src="img/trash.png" alt="trash" loading="lazy">
-  <img class="pet__desk_coffee" src="img/coffe-cup.gif" alt="coffee cup" loading="lazy">
-  <img class="pet__desk_scene" src="img/escritorio-pixelart.png" alt="table" loading="lazy">
-  <img class="pet__desk_plant" src="img/plant-pixel-art-back.png" alt="plant" loading="lazy">
-  <!-- Mascotas: Kuki y Hashi -->
-  <div class="pet-companion" aria-hidden="true">
-    <div class="pet pet--kuki" style="--pet-x: 0px; --pet-dir: 1;">
-      <div class="pet__flip">
-        <img class="pet__sprite pet__sprite--idle" src="img/pet/kuki/idle.png" alt="Kuki" loading="lazy">
+  <!-- Diorama + Mascotas: Kuki y Hashi -->
+  <div class="pet-stage" aria-hidden="true">
+    <div class="pet__floor_scene"></div>
+    <img class="pet__desk_scene" src="img/escritorio-pixelart.png" alt="" loading="lazy">
+    <img class="pet__desk_plate" src="img/plates.png" alt="" loading="lazy">
+    <img class="pet__desk_sand_box" src="img/sand-box.png" alt="" loading="lazy">
+    <img class="pet__desk_plant" src="img/plant-pixel-art-back.png" alt="" loading="lazy">
+    <img class="pet__desk_trash" src="img/trash.png" alt="" loading="lazy">
+    <img class="pet__desk_coffee" src="img/coffe-cup.gif" alt="" loading="lazy">
+
+    <div class="pet-companion">
+      <div class="pet pet--kuki" data-state="idle" style="--pet-x: 0px; --pet-dir: 1;">
+        <div class="pet__flip">
+          <img class="pet__sprite pet__sprite--idle" src="img/pet/kuki/idle.png" alt="Kuki" loading="lazy">
+        </div>
       </div>
-    </div>
-    <div class="pet pet--hashi" style="--pet-x: 0px; --pet-dir: 1;">
-      <div class="pet__flip">
-        <img class="pet__sprite pet__sprite--idle" src="img/pet/hashi/idle.png" alt="Hashi" loading="lazy">
+      <div class="pet pet--hashi" data-state="idle" style="--pet-x: 0px; --pet-dir: 1;">
+        <div class="pet__flip">
+          <img class="pet__sprite pet__sprite--idle" src="img/pet/hashi/idle.png" alt="Hashi" loading="lazy">
+        </div>
       </div>
     </div>
   </div>
