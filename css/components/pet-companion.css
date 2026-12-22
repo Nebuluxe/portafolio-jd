@@ -85,8 +85,8 @@
   .pet__desk_scene {
     z-index: 3;
     width: calc(230px * var(--pet-scale));
-    right: calc(85px * var(--pet-scale));
-    bottom: calc(100px * var(--pet-scale) + env(safe-area-inset-bottom));
+    right: calc(-5px * var(--pet-scale));
+    bottom: calc(0px * var(--pet-scale) + env(safe-area-inset-bottom));
   }
 
   .pet__desk_plant {
@@ -348,4 +348,53 @@
       display: none;
     }
   }
+}
+
+/* El wrapper hereda la posición exacta del escritorio (anclado abajo a la derecha) */
+.pet__desk_wrap {
+  position: absolute;
+  z-index: 3;
+  width: calc(230px * var(--pet-scale));
+  right: calc(85px * var(--pet-scale));
+  bottom: calc(100px * var(--pet-scale) + env(safe-area-inset-bottom));
+  transform-origin: right bottom;
+}
+
+/* La imagen llena el wrapper sin salirse */
+.pet__desk_scene {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* La pantalla se posiciona en % respecto al escritorio, nunca respecto a la ventana */
+.pet__monitor_screen {
+  position: absolute;
+  top: 15%;
+  left: 32%;
+  width: 29%;
+  height: 21%;
+  overflow: hidden;
+  pointer-events: none;
+  background: #04141c;
+  transform: skewY(-26deg);
+  transform-origin: left bottom;
+  z-index: 1;
+}
+
+/* El iframe nace en la esquina (0,0) de .pet__monitor_screen */
+.pet__monitor_iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 900px;
+  border: 0;
+  transform-origin: 0 0;
+  transform: scale(calc(0.055 * var(--pet-scale)));
+  pointer-events: none;
+  image-rendering: pixelated;
 }

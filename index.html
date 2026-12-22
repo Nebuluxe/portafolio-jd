@@ -528,7 +528,18 @@
   <!-- Diorama + Mascotas: Kuki y Hashi -->
   <div class="pet-stage" aria-hidden="true">
     <div class="pet__floor_scene"></div>
-    <img class="pet__desk_scene" src="img/escritorio-pixelart.png" alt="" loading="lazy">
+    <div class="pet__desk_wrap">
+      <img class="pet__desk_scene" src="img/escritorio-pixelart-screen.png" alt="" loading="lazy">
+      <div class="pet__monitor_screen">
+        <iframe
+          class="pet__monitor_iframe"
+          src="?mini=1"
+          tabindex="-1"
+          aria-hidden="true"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
     <img class="pet__desk_plate" src="img/plates.png" alt="" loading="lazy">
     <img class="pet__desk_sand_box" src="img/sand-box.png" alt="" loading="lazy">
     <img class="pet__desk_plant" src="img/plant-pixel-art-back.png" alt="" loading="lazy">

@@ -396,3 +396,29 @@ export function initPetCompanion() {
     }
   };
 }
+
+const isMiniMonitor = new URLSearchParams(window.location.search).has('mini');
+
+if (isMiniMonitor) {
+  // 1. Corta la recursión infinita: oculta el diorama dentro del mini PC
+  document.documentElement.classList.add('is-mini-monitor');
+  const stage = document.querySelector('.pet-stage');
+  if (stage) stage.remove();
+} else {
+  // 2. En la ventana principal, sincroniza el scroll con el mini PC
+  const miniIframe = document.querySelector('.pet__monitor_iframe');
+  if (miniIframe) {
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          try {
+            miniIframe.contentWindow?.scrollTo(0, window.scrollY);
+          } catch (_) {}
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+  }
+}
