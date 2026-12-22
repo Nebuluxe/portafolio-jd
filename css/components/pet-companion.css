@@ -1,6 +1,6 @@
 /* --------------------------------------------------------------
    portafolio v3.1 — Escena interactiva + Mascotas: Kuki y Hashi
-   Camas dedicadas (azul Kuki / rosa Hashi) + responsive limpio
+   Camas dedicadas (azul Kuki / rosa Hashi) + monitor + responsive
 -------------------------------------------------------------- */
 @layer components {
   .pet-stage {
@@ -61,7 +61,6 @@
   }
 
   /* ---------- props escalados proporcionalmente ---------- */
-  .pet__desk_scene,
   .pet__desk_plant,
   .pet__desk_sand_box,
   .pet__desk_plate,
@@ -82,11 +81,53 @@
     bottom: calc(200px * var(--pet-scale) + env(safe-area-inset-bottom));
   }
 
-  .pet__desk_scene {
+  /* Wrapper del escritorio + monitor interactivo */
+  .pet__desk_wrap {
+    position: absolute;
     z-index: 3;
     width: calc(230px * var(--pet-scale));
+    right: calc(85px * var(--pet-scale));
+    bottom: calc(100px * var(--pet-scale) + env(safe-area-inset-bottom));
+    transform-origin: right bottom;
+  }
+
+  .pet__desk_scene {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
     right: calc(-5px * var(--pet-scale));
     bottom: calc(0px * var(--pet-scale) + env(safe-area-inset-bottom));
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    transform-origin: right bottom;
+  }
+
+  .pet__monitor_screen {
+    position: absolute;
+    top: 15%;
+    left: 32%;
+    width: 29%;
+    height: 21%;
+    overflow: hidden;
+    pointer-events: none;
+    background: #04141c;
+    transform: skewY(-26deg);
+    transform-origin: left bottom;
+    z-index: -1;
+  }
+
+  .pet__monitor_iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1280px;
+    height: 900px;
+    border: 0;
+    transform-origin: 0 0;
+    transform: scale(calc(0.055 * var(--pet-scale)));
+    pointer-events: none;
+    image-rendering: pixelated;
   }
 
   .pet__desk_plant {
@@ -240,6 +281,7 @@
 
   /* Pantallas muy angostas: deja solo a Kuki y Hashi */
   @media (max-width: 480px) {
+    .pet__desk_wrap,
     .pet__desk_scene,
     .pet__desk_plant,
     .pet__desk_plate,
@@ -348,53 +390,4 @@
       display: none;
     }
   }
-}
-
-/* El wrapper hereda la posición exacta del escritorio (anclado abajo a la derecha) */
-.pet__desk_wrap {
-  position: absolute;
-  z-index: 3;
-  width: calc(230px * var(--pet-scale));
-  right: calc(85px * var(--pet-scale));
-  bottom: calc(100px * var(--pet-scale) + env(safe-area-inset-bottom));
-  transform-origin: right bottom;
-}
-
-/* La imagen llena el wrapper sin salirse */
-.pet__desk_scene {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: auto;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-}
-
-/* La pantalla se posiciona en % respecto al escritorio, nunca respecto a la ventana */
-.pet__monitor_screen {
-  position: absolute;
-  top: 15%;
-  left: 32%;
-  width: 29%;
-  height: 21%;
-  overflow: hidden;
-  pointer-events: none;
-  background: #04141c;
-  transform: skewY(-26deg);
-  transform-origin: left bottom;
-  z-index: 1;
-}
-
-/* El iframe nace en la esquina (0,0) de .pet__monitor_screen */
-.pet__monitor_iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 1280px;
-  height: 900px;
-  border: 0;
-  transform-origin: 0 0;
-  transform: scale(calc(0.055 * var(--pet-scale)));
-  pointer-events: none;
-  image-rendering: pixelated;
 }
