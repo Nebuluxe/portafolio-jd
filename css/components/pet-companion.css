@@ -44,7 +44,6 @@
     image-rendering: crisp-edges;
     transform-origin: 78% 82%;
     transform: rotate(-28deg) skewX(36deg) scaleY(0.76);
-    filter: brightness(0.9) contrast(1.08) saturate(0.86);
   }
 
   .pet__floor_scene::after {
@@ -106,8 +105,8 @@
   .pet__monitor_screen {
     position: absolute;
     top: 15%;
-    left: 32%;
-    width: 29%;
+    left: 34%;
+    width: 32%;
     height: 21%;
     overflow: hidden;
     pointer-events: none;
