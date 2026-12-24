@@ -90,13 +90,17 @@
 }
 
 .time {
-  position: absolute;
-  left: -2.9rem;
-  top: 0.15rem;
+position: absolute;
+  left: -4.8rem;
+  top: -1rem;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--color-accent);
   white-space: nowrap;
+  background: #f59e0b21;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-radius: 5px;
 }
 
 .time--current {
