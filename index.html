@@ -601,7 +601,7 @@
         </div>
         <h2 id="office-egg-title" class="office-window-title">mi-oficina.exe — Kuki &amp; Hashi</h2>
         <span class="office-status" id="pet-status" aria-live="polite">Kuki: atento · Hashi: atento</span>
-        <span class="office-discovery" id="pet-discovery" title="Objetos secretos descubiertos en la oficina" aria-live="polite">★ 0/7</span>
+        <span class="office-discovery" id="pet-discovery" title="Objetos secretos descubiertos en la oficina" aria-live="polite">★ 0/8</span>
         <span class="office-score" id="pet-score" aria-live="polite" title="Interacciones">♥ 0</span>
         <button class="office-sfx-btn" id="pet-sfx-toggle" type="button" aria-pressed="false" aria-label="Activar sonidos retro 8-bit" title="Sonido retro 8-bit">🔇</button>
         <button class="office-egg-close" type="button" aria-label="Cerrar oficina interactiva">×</button>
@@ -736,13 +736,7 @@
             data-open-diploma="analista"
             aria-label="Ver título de Analista Programador Computacional — Duoc UC"
           >
-            <span class="room-diploma-inner">
-              <span class="room-diploma-crest"></span>
-              <span class="room-diploma-line room-diploma-line--title"></span>
-              <span class="room-diploma-line"></span>
-              <span class="room-diploma-line room-diploma-line--short"></span>
-              <span class="room-diploma-seal"></span>
-            </span>
+            <img class="room-diploma-img" src="img/diploma-sprite.png" alt="" loading="lazy">
             <span class="room-prop-tooltip">Analista · Duoc UC</span>
           </button>
 
@@ -752,14 +746,19 @@
             data-open-diploma="ingenieria"
             aria-label="Ver título de Ingeniero en Informática — Duoc UC"
           >
-            <span class="room-diploma-inner">
-              <span class="room-diploma-crest"></span>
-              <span class="room-diploma-line room-diploma-line--title"></span>
-              <span class="room-diploma-line"></span>
-              <span class="room-diploma-line room-diploma-line--short"></span>
-              <span class="room-diploma-seal"></span>
-            </span>
+            <img class="room-diploma-img" src="img/diploma-sprite.png" alt="" loading="lazy">
             <span class="room-prop-tooltip">Ingeniería · Duoc UC</span>
+          </button>
+
+          <!-- Máquina Arcade isométrica pixel art (Games JS Easter Egg) -->
+          <button
+            class="room-arcade"
+            type="button"
+            data-open-arcade
+            aria-label="Jugar Games JS en la máquina arcade Nebuluxe"
+          >
+            <img class="room-arcade-img" src="img/arcade-nebuluxe.png" alt="" loading="lazy">
+            <span class="room-prop-tooltip">Arcade · Games JS</span>
           </button>
 
           <!-- Escritorio + monitor interactivo + café pegado a la superficie -->
@@ -827,7 +826,7 @@
           <button class="btn btn-sm btn-outline" type="button" data-pet-cmd="roam">Explorar</button>
           <button class="btn btn-sm btn-outline" type="button" data-pet-cmd="weather">Clima</button>
         </div>
-        <p class="office-hint">Easter Egg · Explora gatos, ventana, títulos en la pared, PC, café y planta.</p>
+        <p class="office-hint">Easter Egg · Explora gatos, ventana, títulos, arcade Nebuluxe, PC, café y planta.</p>
       </div>
 
       <!-- Visor interno de títulos universitarios (carga bajo demanda) -->
@@ -844,6 +843,24 @@
             <span class="diploma-privacy-mask" title="Número de registro oculto por privacidad" aria-hidden="true"></span>
           </div>
         </div>
+      </div>
+
+      <!-- Visor interno del Arcade Games JS (carga bajo demanda) -->
+      <div class="arcade-viewer" id="arcade-viewer" hidden role="region" aria-label="Nebuluxe Arcade — Games JS">
+        <header class="arcade-viewer-bar">
+          <span class="arcade-viewer-title">🕹️ Nebuluxe Arcade</span>
+          <span class="arcade-game-label" id="arcade-game-label">Catálogo · 10 juegos</span>
+          <div class="arcade-viewer-actions">
+            <a id="arcade-external-link" class="btn btn-sm btn-outline" href="https://nebuluxe.github.io/games-js/" target="_blank" rel="noopener">↗ Abrir aparte</a>
+            <button class="btn btn-sm btn-outline" type="button" id="arcade-close">← Volver a la oficina</button>
+          </div>
+        </header>
+        <iframe
+          id="arcade-iframe"
+          class="arcade-iframe"
+          title="Nebuluxe Games JS — Arcade interactivo"
+          loading="lazy"
+        ></iframe>
       </div>
     </div>
   </dialog>

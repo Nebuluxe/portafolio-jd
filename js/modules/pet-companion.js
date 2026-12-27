@@ -1,10 +1,13 @@
 /* --------------------------------------------------------------
-   portafolio v4.0 — Mascotas duales + Oficina interactiva isométrica
+   portafolio v4.1 — Mascotas duales + Oficina interactiva + Arcade
    - Escena de esquina (#corner-office): oficina original con monitor ?mini=1 en vivo.
    - Easter Egg (#office-egg-dialog / #egg-office): habitación isométrica con
      ventana climática, 2 títulos Duoc UC (lazy-load + máscara de registro),
-     monitor interactivo, planta, logro ★ Visitante VIP y SFX 8-bit opcionales.
+     máquina Arcade Nebuluxe (games-js/embed.html via postMessage),
+     monitor interactivo, planta, logro ★ Visitante VIP (8/8) y SFX 8-bit.
 -------------------------------------------------------------- */
+
+import { CONFIG } from './config.js';
 
 const STATE_ASSET_MAP = {
   kuki: {
@@ -54,6 +57,7 @@ const REACTION_BUBBLES = {
   weatherRain: ['☔ qué frío', 'llueve~'],
   weatherDay: ['🐦?!', 'solcito!'],
   vip: ['★ VIP!', 'miau! ★'],
+  arcadeReturn: ['buena partida! 🕹️', 'GG miau!', 'pro player!'],
   roam: ['miau!', '?!']
 };
 
@@ -84,7 +88,7 @@ const WEATHERS = [
 ];
 
 const SCREEN_MODES = ['code', 'build', 'terminal', 'matrix'];
-const DISCOVERY_TOTAL = 7;
+const DISCOVERY_TOTAL = 8;
 
 const PROP_TARGETS = {
   food: {
@@ -134,6 +138,14 @@ const PROP_TARGETS = {
     offsetX: 16,
     offsetY: 56,
     faceDir: -1
+  },
+  arcade: {
+    selector: '.room-arcade',
+    anchorX: 0.15,
+    anchorY: 0.92,
+    offsetX: -14,
+    offsetY: 16,
+    faceDir: 1
   }
 };
 
@@ -150,9 +162,10 @@ const PET_CONFIG = {
       water:   { prop: 'water',   actions: ['eat'],     desktopOnly: true },
       sandbox: { prop: 'sandbox', actions: ['sandbox'], desktopOnly: true },
       window:  { prop: 'window',  actions: ['idle', 'stretch'], desktopOnly: true },
+      arcade:  { prop: 'arcade',  actions: ['idle', 'jump'],    desktopOnly: true },
       bed:     { prop: 'bedKuki', actions: ['sleep'],   desktopOnly: true }
     },
-    spotWeights: { home: 16, floor: 14, desk: 12, food: 13, water: 9, sandbox: 9, window: 11, bed: 16 },
+    spotWeights: { home: 15, floor: 13, desk: 11, food: 12, water: 8, sandbox: 8, window: 10, arcade: 9, bed: 14 },
     durations: {
       idle:     [2600, 5000],
       jump:     [1200, 2200],
@@ -175,9 +188,10 @@ const PET_CONFIG = {
       water:   { prop: 'water',    actions: ['eat'],     desktopOnly: true },
       sandbox: { prop: 'sandbox',  actions: ['sandbox'], desktopOnly: true },
       window:  { prop: 'window',   actions: ['idle', 'grooming'], desktopOnly: true },
+      arcade:  { prop: 'arcade',   actions: ['idle', 'grooming'], desktopOnly: true },
       bed:     { prop: 'bedHashi', actions: ['sleep'],   desktopOnly: true }
     },
-    spotWeights: { home: 18, floor: 12, desk: 10, food: 11, water: 7, sandbox: 7, window: 11, bed: 24 },
+    spotWeights: { home: 16, floor: 11, desk: 9, food: 10, water: 6, sandbox: 6, window: 10, arcade: 9, bed: 23 },
     durations: {
       idle:     [3200, 6500],
       jump:     [1000, 1600],
@@ -641,6 +655,12 @@ function createPetScene(stage, options = {}) {
     });
   }
 
+  function celebrateArcade() {
+    sfx?.play('pet');
+    const target = pickRandom(Object.values(pets));
+    triggerReaction(target, 'jump', 'arcadeReturn');
+  }
+
   function sendToRoam() {
     const spots = ['home', 'floor', 'desk', 'window'];
     Object.values(pets).forEach((s, idx) => {
@@ -748,6 +768,7 @@ function createPetScene(stage, options = {}) {
     handleCommand,
     reactToWeather,
     celebrateVip,
+    celebrateArcade,
     updateStatus
   };
 }
@@ -775,6 +796,12 @@ export function initPetCompanion() {
   const diplomaDate = document.getElementById('diploma-date');
   const diplomaHonor = document.getElementById('diploma-honor');
   const diplomaClose = document.getElementById('diploma-close');
+
+  const arcadeViewer = document.getElementById('arcade-viewer');
+  const arcadeIframe = document.getElementById('arcade-iframe');
+  const arcadeGameLabel = document.getElementById('arcade-game-label');
+  const arcadeExternalLink = document.getElementById('arcade-external-link');
+  const arcadeClose = document.getElementById('arcade-close');
 
   const cornerScene = cornerStage
     ? createPetScene(cornerStage, {
@@ -887,9 +914,100 @@ export function initPetCompanion() {
     if (e.target === diplomaViewer) closeDiploma();
   });
 
-  // Si Escape se presiona con el visor de título abierto, cerrar solo el visor
+  // Visor interno del Arcade Games JS (carga bajo demanda + postMessage)
+  let resolvedArcadeUrl = null;
+  let lastPlayedGame = null;
+
+  async function resolveGamesEmbedUrl() {
+    if (resolvedArcadeUrl) return resolvedArcadeUrl;
+
+    const params = new URLSearchParams(window.location.search);
+    const portOverride = params.get('gamesPort');
+    const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+
+    if (portOverride && isLocalHost) {
+      resolvedArcadeUrl = `http://${window.location.hostname}:${portOverride}/embed.html`;
+      return resolvedArcadeUrl;
+    }
+
+    if (isLocalHost) {
+      const localCandidate = `http://${window.location.hostname}:${CONFIG.gamesLocalPort}/embed.html`;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 700);
+      try {
+        const res = await fetch(localCandidate, { method: 'HEAD', signal: controller.signal });
+        if (res.ok) {
+          resolvedArcadeUrl = localCandidate;
+          return resolvedArcadeUrl;
+        }
+      } catch (_) {
+        // Fallback a GitHub Pages si no hay servidor local de games-js
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    resolvedArcadeUrl = CONFIG.gamesProdEmbedUrl;
+    return resolvedArcadeUrl;
+  }
+
+  async function openArcade() {
+    if (!arcadeViewer || !arcadeIframe) return;
+    closeDiploma();
+    lastPlayedGame = null;
+    if (arcadeGameLabel) arcadeGameLabel.textContent = 'Catálogo · 10 juegos';
+    if (arcadeExternalLink) arcadeExternalLink.href = CONFIG.gamesExternalUrl;
+    arcadeViewer.hidden = false;
+    eggScene?.pause();
+    sfx.play('diploma');
+    markDiscovered('arcade');
+
+    const url = await resolveGamesEmbedUrl();
+    if (!arcadeViewer.hidden) {
+      arcadeIframe.src = url;
+      arcadeClose?.focus({ preventScroll: true });
+    }
+  }
+
+  function closeArcade() {
+    if (!arcadeViewer || arcadeViewer.hidden) return;
+    arcadeViewer.hidden = true;
+    if (arcadeIframe) arcadeIframe.src = 'about:blank';
+    eggScene?.resume();
+    if (lastPlayedGame) {
+      lastPlayedGame = null;
+      eggScene?.celebrateArcade();
+    }
+  }
+
+  eggStage?.querySelector('[data-open-arcade]')?.addEventListener('click', openArcade);
+  arcadeClose?.addEventListener('click', closeArcade);
+
+  function handleArcadeMessage(e) {
+    const data = e.data;
+    if (!data || data.source !== 'nebuluxe-games') return;
+    if (!arcadeViewer || arcadeViewer.hidden) return;
+
+    if (data.type === 'game-start') {
+      lastPlayedGame = data.title || data.game || 'juego';
+      if (arcadeGameLabel) arcadeGameLabel.textContent = lastPlayedGame;
+      addScore(2);
+      sfx.play('pet');
+    } else if (data.type === 'game-back') {
+      if (arcadeGameLabel) arcadeGameLabel.textContent = 'Catálogo · 10 juegos';
+    } else if (data.type === 'request-close') {
+      closeArcade();
+    }
+  }
+
+  window.addEventListener('message', handleArcadeMessage);
+
+  // Si Escape se presiona con arcade o diploma abierto, cerrar solo ese visor
   eggDialog?.addEventListener('cancel', (e) => {
-    if (diplomaViewer && !diplomaViewer.hidden) {
+    if (arcadeViewer && !arcadeViewer.hidden) {
+      e.preventDefault();
+      closeArcade();
+    } else if (diplomaViewer && !diplomaViewer.hidden) {
       e.preventDefault();
       closeDiploma();
     }
@@ -918,6 +1036,7 @@ export function initPetCompanion() {
 
   function closeEgg() {
     if (!eggDialog || !eggDialog.open) return;
+    closeArcade();
     closeDiploma();
     eggDialog.close();
   }
@@ -933,6 +1052,7 @@ export function initPetCompanion() {
   });
 
   eggDialog?.addEventListener('close', () => {
+    closeArcade();
     closeDiploma();
     eggScene?.pause();
     document.body.classList.remove('office-egg-open');
@@ -970,6 +1090,7 @@ export function initPetCompanion() {
       clearTimeout(resizeTimer);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('message', handleArcadeMessage);
       cornerScene?.pause();
       eggScene?.pause();
     }

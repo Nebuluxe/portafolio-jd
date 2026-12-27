@@ -19,7 +19,7 @@ Portafolio profesional v3.0 de **Joaquín Andrés Díaz Silva** (Nebuluxe / Jdia
   - Piso de madera en diamante con borde 3D y dos paredes traseras con zócalo.
   - **Ventana interactiva** con vista a la Cordillera de los Andes y 4 climas/horas (`Noche`, `Atardecer`, `Lluvia Lo-Fi`, `Día`) con haz de luz ambiental.
   - **2 títulos universitarios Duoc UC** enmarcados en la pared derecha (*Analista Programador Computacional* e *Ingeniero en Informática*, ambos *Aprobados con Dos Votos de Distinción*) con carga bajo demanda y máscara de privacidad sobre `Registro N°`.
-  - **Kuki y Hashi** interactivos (cama azul/rosa, platos, arenero, ventana), **PC con 4 pantallas**, **café dev**, **planta regable**, logro secreto **`★ Visitante VIP` (`7/7`)** y sonidos retro 8-bit opcionales (`🔇` por defecto via Web Audio API).
+  - **Kuki y Hashi** interactivos (cama azul/rosa reubicadas en la esquina frontal sin pisar la silla, platos, arenero, ventana, arcade), **PC con 4 pantallas**, **café dev**, **planta regable**, **máquina Arcade Nebuluxe** integrada con `games-js/embed.html` (10 juegos clásicos jugables dentro de la oficina vía `postMessage`, carga bajo demanda), logro secreto **`★ Visitante VIP` (`8/8`)** y sonidos retro 8-bit opcionales (`🔇` por defecto via Web Audio API).
 - Footer alineado a la izquierda y toast en `bottom-left` para evitar colisiones con la escena de la esquina.
 - Línea de tiempo de Formación (Duoc UC) y Experiencia (FolderSoft) redactada de forma conservadora y sin exponer datos internos ni catálogos específicos de clientes/proveedores.
 - Sección Especialidades & Arquitectura con 4 tarjetas enfocadas en capacidades transferibles y aprendizaje autodidacta.
