@@ -1,65 +1,25 @@
 /* --------------------------------------------------------------
-   portafolio v3.1 — Escena interactiva + Mascotas: Kuki y Hashi
-   Camas dedicadas (azul Kuki / rosa Hashi) + monitor + responsive
+   portafolio v4.0 — Escena de esquina + Oficina interactiva isométrica
+   1) .pet-stage--corner: diorama original fijo en la esquina inferior derecha
+      con el monitor ?mini=1 reflejando la landing en vivo.
+   2) .office-egg-dialog: habitación isométrica completa (piso con borde 3D,
+      2 paredes, ventana interactiva a la Cordillera, 2 títulos Duoc UC,
+      PC interactivo, planta, logro VIP y sonidos 8-bit opcionales).
 -------------------------------------------------------------- */
 @layer components {
-  .pet-stage {
-    --pet-scale: 1;
-    --pet-right: 195px;
-    --pet-bottom: calc(18px + env(safe-area-inset-bottom));
-    --kuki-size: 112px;
-    --hashi-size: 100px;
-    --pet-gap: 8px;
-
-    position: fixed;
-    inset: 0;
-    z-index: 20; /* siempre por debajo de modales/diálogos */
-    pointer-events: none;
-    overflow: hidden;
+  .is-mini-monitor .pet-stage--corner,
+  .is-mini-monitor .office-egg-dialog {
+    display: none !important;
   }
 
-  /* ---------- piso isométrico con img/floor-2.jpg ---------- */
-  .pet__floor_scene {
-    position: absolute;
-    right: calc(-150px * var(--pet-scale));
-    bottom: calc(-6px * var(--pet-scale));
-    width: calc(850px * var(--pet-scale));
-    height: calc(390px * var(--pet-scale));
-    z-index: 1;
-    overflow: hidden;
-    clip-path: polygon(100% 0%, 100% 100%, 0% 113%);
-    -webkit-mask-image: radial-gradient(ellipse 92% 88% at 86% 88%, #000 58%, transparent 100%);
-    mask-image: radial-gradient(ellipse 92% 88% at 86% 88%, #000 58%, transparent 100%);
-  }
-
-  .pet__floor_scene::before {
-    content: "";
-    position: absolute;
-    inset: -28%;
-    background-color: #1f1712;
-    background-image: url("../../img/floor-2.jpg");
-    background-repeat: repeat;
-    background-size: calc(112px * var(--pet-scale)) calc(112px * var(--pet-scale));
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
-    transform-origin: 78% 82%;
-    transform: rotate(-28deg) skewX(36deg) scaleY(0.76);
-  }
-
-  .pet__floor_scene::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgba(3, 16, 22, 0.72) 0%,
-      rgba(3, 16, 22, 0.18) 38%,
-      rgba(3, 16, 22, 0.55) 100%
-    );
+  .office-egg-open .pet-stage--corner {
+    opacity: 0;
     pointer-events: none;
   }
 
-  /* ---------- props escalados proporcionalmente ---------- */
+  /* ==============================================================
+     SHARED: Sprites, props, floor pattern y animaciones de gatos
+  ============================================================== */
   .pet__desk_plant,
   .pet__desk_sand_box,
   .pet__desk_plate,
@@ -68,26 +28,45 @@
   .pet__desk_coffee {
     position: absolute;
     display: block;
+    border-radius: 0;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
     transform-origin: right bottom;
   }
 
-  .pet__desk_trash {
-    z-index: 2;
-    width: calc(60px * var(--pet-scale));
-    right: calc(62px * var(--pet-scale));
-    bottom: calc(200px * var(--pet-scale) + env(safe-area-inset-bottom));
+  .pet__prop_btn {
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: 0;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: filter 0.18s ease;
   }
 
-  /* Wrapper del escritorio + monitor interactivo */
-  .pet__desk_wrap {
-    position: absolute;
-    z-index: 3;
-    width: calc(230px * var(--pet-scale));
-    right: calc(85px * var(--pet-scale));
-    bottom: calc(100px * var(--pet-scale) + env(safe-area-inset-bottom));
-    transform-origin: right bottom;
+  .pet__prop_btn img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  .pet__prop_btn:hover,
+  .pet:hover .pet__sprite {
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.55));
+  }
+
+  .pet__prop_btn:focus-visible,
+  .pet:focus-visible,
+  .room-window:focus-visible,
+  .room-diploma:focus-visible,
+  .pet__monitor_btn:focus-visible,
+  .office-sfx-btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
   }
 
   .pet__desk_scene {
@@ -96,7 +75,8 @@
     width: 100%;
     height: auto;
     right: calc(-5px * var(--pet-scale));
-    bottom: calc(0px * var(--pet-scale) + env(safe-area-inset-bottom));
+    bottom: 0;
+    border-radius: 0;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
     transform-origin: right bottom;
@@ -120,7 +100,7 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: 1280px;
+    width: 1200px;
     height: 900px;
     border: 0;
     transform-origin: 0 0;
@@ -129,43 +109,6 @@
     image-rendering: pixelated;
   }
 
-  .pet__desk_plant {
-    z-index: 4;
-    width: calc(70px * var(--pet-scale));
-    right: calc(10px * var(--pet-scale));
-    bottom: calc(240px * var(--pet-scale) + env(safe-area-inset-bottom));
-  }
-
-  .pet__desk_coffee {
-    z-index: 4;
-    width: calc(40px * var(--pet-scale));
-    right: calc(236px * var(--pet-scale));
-    bottom: calc(219px * var(--pet-scale) + env(safe-area-inset-bottom));
-  }
-
-  .pet__desk_plate {
-    z-index: 4;
-    width: calc(100px * var(--pet-scale));
-    right: calc(280px * var(--pet-scale));
-    bottom: calc(60px * var(--pet-scale) + env(safe-area-inset-bottom));
-  }
-
-  .pet__desk_sand_box {
-    z-index: 4;
-    width: calc(120px * var(--pet-scale));
-    right: calc(400px * var(--pet-scale));
-    bottom: calc(-15px * var(--pet-scale) + env(safe-area-inset-bottom));
-  }
-
-  /* Camas de Kuki (azul, der.) y Hashi (rosa, izq.) */
-  .pet__desk_beds {
-    z-index: 4;
-    width: calc(190px * var(--pet-scale));
-    right: calc(10px * var(--pet-scale));
-    bottom: calc(2px * var(--pet-scale) + env(safe-area-inset-bottom));
-  }
-
-  /* ---------- contenedor de mascotas ---------- */
   .pet-companion {
     position: absolute;
     right: var(--pet-right);
@@ -176,23 +119,62 @@
     align-items: flex-end;
     justify-content: flex-end;
     gap: var(--pet-gap);
-    z-index: 5;
+    z-index: 7;
     width: auto;
-    max-width: calc(100vw - 24px);
+    pointer-events: none;
   }
 
-  /* Desplazamiento real en X/Y con duración dinámica desde JS */
   .pet {
     position: relative;
     flex: 0 0 auto;
     display: inline-flex;
     align-items: flex-end;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    pointer-events: auto;
+    cursor: pointer;
     transform: translate3d(var(--pet-x, 0px), var(--pet-y, 0px), 0);
     transition: transform var(--pet-move-ms, 0ms) linear;
     will-change: transform;
   }
 
-  /* Indicador mínimo de sueño */
+  .pet__flip {
+    transform-origin: center bottom;
+    transform: scaleX(var(--pet-dir, 1));
+    display: inline-block;
+  }
+
+  .pet__sprite {
+    display: block;
+    object-fit: contain;
+    object-position: center bottom;
+    border-radius: 0;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
+    transition: filter 0.18s ease;
+    --pet-sleep-offset: 0px;
+  }
+
+  .pet--kuki .pet__sprite {
+    width: var(--kuki-size);
+    height: var(--kuki-size);
+  }
+
+  .pet--hashi .pet__sprite {
+    width: var(--hashi-size);
+    height: var(--hashi-size);
+  }
+
+  .pet--kuki .pet__sprite--sleep    { --pet-sleep-offset: 2px; }
+  .pet--hashi .pet__sprite--sleep   { --pet-sleep-offset: 0px; }
+  .pet--kuki .pet__sprite--grooming { --pet-sleep-offset: 2px; }
+  .pet--hashi .pet__sprite--grooming { --pet-sleep-offset: -2px; }
+  .pet--kuki .pet__sprite--walk     { --pet-sleep-offset: 1px; }
+  .pet--hashi .pet__sprite--walk    { --pet-sleep-offset: -1px; }
+
   .pet[data-state="sleep"]::after {
     content: "z";
     position: absolute;
@@ -213,56 +195,155 @@
     100% { opacity: 0; transform: translate3d(8px, -12px, 0) scale(1.15); }
   }
 
-  .pet__flip {
-    transform-origin: center bottom;
-    transform: scaleX(var(--pet-dir, 1));
-    display: inline-block;
+  /* ==============================================================
+     1) ESCENA DE ESQUINA FIJA ORIGINAL (.pet-stage--corner)
+  ============================================================== */
+  .pet-stage--corner {
+    --pet-scale: 1;
+    --pet-right: calc(195px * var(--pet-scale));
+    --pet-bottom: calc(18px * var(--pet-scale) + env(safe-area-inset-bottom));
+    --kuki-size: calc(112px * var(--pet-scale));
+    --hashi-size: calc(100px * var(--pet-scale));
+    --pet-gap: calc(8px * var(--pet-scale));
+
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    overflow: hidden;
+    transition: opacity 0.2s ease;
   }
 
-  .pet__sprite {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center bottom;
+  .pet-stage--corner .pet__floor_scene {
+    position: absolute;
+    right: calc(-150px * var(--pet-scale));
+    bottom: calc(-6px * var(--pet-scale));
+    width: calc(850px * var(--pet-scale));
+    height: calc(390px * var(--pet-scale));
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+    clip-path: polygon(100% 0%, 100% 100%, 0% 113%);
+    -webkit-mask-image: radial-gradient(ellipse 92% 88% at 86% 88%, #000 58%, transparent 100%);
+    mask-image: radial-gradient(ellipse 92% 88% at 86% 88%, #000 58%, transparent 100%);
+  }
+
+  .pet-stage--corner .pet__floor_scene::before {
+    content: "";
+    position: absolute;
+    inset: -28%;
+    background-color: #1f1712;
+    background-image: url("../../img/floor-2.jpg");
+    background-repeat: repeat;
+    background-size: calc(112px * var(--pet-scale)) calc(112px * var(--pet-scale));
     image-rendering: pixelated;
     image-rendering: crisp-edges;
-    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
-    --pet-sleep-offset: 0px;
+    transform-origin: 78% 82%;
+    transform: rotate(-28deg) skewX(36deg) scaleY(0.76);
   }
 
-  .pet--kuki .pet__sprite {
-    width: var(--kuki-size);
-    height: var(--kuki-size);
+  .pet-stage--corner .pet__floor_scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(3, 16, 22, 0.72) 0%,
+      rgba(3, 16, 22, 0.18) 38%,
+      rgba(3, 16, 22, 0.55) 100%
+    );
+    pointer-events: none;
   }
 
-  .pet--hashi .pet__sprite {
-    width: var(--hashi-size);
-    height: var(--hashi-size);
+  .pet-stage--corner .pet__desk_trash {
+    z-index: 2;
+    width: calc(60px * var(--pet-scale));
+    right: calc(62px * var(--pet-scale));
+    bottom: calc(200px * var(--pet-scale) + env(safe-area-inset-bottom));
+    pointer-events: none;
   }
 
-  /* Alineación de suelo y encaje en cama por estado */
-  .pet--kuki .pet__sprite--sleep    { --pet-sleep-offset: 2px; }
-  .pet--hashi .pet__sprite--sleep   { --pet-sleep-offset: 0px; }
-  .pet--kuki .pet__sprite--grooming { --pet-sleep-offset: 2px; }
-  .pet--hashi .pet__sprite--grooming { --pet-sleep-offset: -2px; }
-  .pet--kuki .pet__sprite--walk     { --pet-sleep-offset: 1px; }
-  .pet--hashi .pet__sprite--walk    { --pet-sleep-offset: -1px; }
+  .pet-stage--corner .pet__desk_wrap {
+    position: absolute;
+    z-index: 3;
+    width: calc(230px * var(--pet-scale));
+    right: calc(85px * var(--pet-scale));
+    bottom: calc(100px * var(--pet-scale) + env(safe-area-inset-bottom));
+    transform-origin: right bottom;
+  }
 
-  /* ---------- tablet ---------- */
+  .pet-stage--corner .pet__desk_plant {
+    z-index: 4;
+    width: calc(70px * var(--pet-scale));
+    right: calc(10px * var(--pet-scale));
+    bottom: calc(240px * var(--pet-scale) + env(safe-area-inset-bottom));
+    pointer-events: none;
+  }
+
+  .pet-stage--corner .pet__desk_coffee {
+    z-index: 4;
+    width: calc(40px * var(--pet-scale));
+    right: calc(236px * var(--pet-scale));
+    bottom: calc(219px * var(--pet-scale) + env(safe-area-inset-bottom));
+  }
+
+  .pet-stage--corner .pet__desk_plate {
+    z-index: 4;
+    width: calc(100px * var(--pet-scale));
+    right: calc(280px * var(--pet-scale));
+    bottom: calc(60px * var(--pet-scale) + env(safe-area-inset-bottom));
+  }
+
+  .pet-stage--corner .pet__desk_sand_box {
+    z-index: 4;
+    width: calc(120px * var(--pet-scale));
+    right: calc(400px * var(--pet-scale));
+    bottom: calc(-15px * var(--pet-scale) + env(safe-area-inset-bottom));
+  }
+
+  .pet-stage--corner .pet__desk_beds {
+    z-index: 4;
+    width: calc(190px * var(--pet-scale));
+    right: calc(10px * var(--pet-scale));
+    bottom: calc(2px * var(--pet-scale) + env(safe-area-inset-bottom));
+  }
+
+  .pet-egg-hint {
+    position: absolute;
+    z-index: 6;
+    right: calc(14px * var(--pet-scale));
+    bottom: calc(336px * var(--pet-scale) + env(safe-area-inset-bottom));
+    padding: 0.25rem 0.6rem;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: var(--radius-sm);
+    background: rgba(7, 20, 32, 0.92);
+    color: #ffe0a3;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .pet-stage--corner.is-hint-visible .pet-egg-hint,
+  .pet-stage--corner:has([data-open-office-egg]:hover) .pet-egg-hint,
+  .pet-stage--corner:has([data-open-office-egg]:focus-visible) .pet-egg-hint {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 1280px) {
+    .pet-stage--corner { --pet-scale: 0.85; }
+  }
+
   @media (max-width: 1023px) {
-    .pet-stage {
-      --pet-scale: 0.72;
-      --pet-right: 145px;
-      --kuki-size: 86px;
-      --hashi-size: 76px;
-      --pet-gap: 6px;
-    }
+    .pet-stage--corner { --pet-scale: 0.7; }
   }
 
-  /* ---------- móvil: compacta sin invadir CTA ni terminal ---------- */
   @media (max-width: 768px) {
-    .pet-stage {
+    .pet-stage--corner {
       --pet-scale: 0.46;
       --pet-right: 12px;
       --pet-bottom: calc(12px + env(safe-area-inset-bottom));
@@ -271,28 +352,825 @@
       --pet-gap: 6px;
     }
 
-    .pet__floor_scene,
-    .pet__desk_sand_box,
-    .pet__desk_beds {
+    .pet-stage--corner .pet__floor_scene,
+    .pet-stage--corner .pet__desk_sand_box,
+    .pet-stage--corner .pet__desk_beds,
+    .pet-egg-hint {
       display: none;
     }
   }
 
-  /* Pantallas muy angostas: deja solo a Kuki y Hashi */
   @media (max-width: 480px) {
-    .pet__desk_wrap,
-    .pet__desk_scene,
-    .pet__desk_plant,
-    .pet__desk_plate,
-    .pet__desk_beds,
-    .pet__desk_sand_box,
-    .pet__desk_trash,
-    .pet__desk_coffee {
+    .pet-stage--corner .pet__desk_wrap,
+    .pet-stage--corner .pet__desk_plant,
+    .pet-stage--corner .pet__desk_plate,
+    .pet-stage--corner .pet__desk_trash,
+    .pet-stage--corner .pet__desk_coffee {
       display: none;
     }
   }
 
-  /* ---------- animaciones discretas ---------- */
+  /* ==============================================================
+     2) EASTER EGG v4.0: HABITACIÓN ISOMÉTRICA COMPLETA
+  ============================================================== */
+  .office-egg-dialog {
+    width: min(96vw, 1080px);
+    max-width: 1080px;
+    max-height: 95vh;
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--color-border-hover);
+    border-radius: var(--radius);
+    background: #041118;
+    color: var(--color-text);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78);
+    overflow: hidden;
+  }
+
+  .office-egg-dialog::backdrop {
+    background: rgba(3, 16, 22, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .office-egg-window {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-height: 95vh;
+  }
+
+  .office-window-header {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .office-window-title {
+    margin: 0 0 0 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #cbd5e1;
+    white-space: nowrap;
+  }
+
+  .office-status {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .office-discovery {
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--color-border-hover);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg-body);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .office-discovery--complete {
+    border-color: rgba(251, 191, 36, 0.75);
+    background: rgba(245, 158, 11, 0.2);
+    color: #fde68a;
+    font-weight: 600;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.28);
+  }
+
+  .office-score {
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--color-accent-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-accent-bg);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .office-sfx-btn {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-body);
+    font-size: 0.85rem;
+    line-height: 1;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .office-sfx-btn:hover,
+  .office-sfx-btn[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    background: var(--color-accent-bg);
+  }
+
+  .office-egg-close {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: rgba(232, 234, 240, 0.08);
+    color: var(--color-text-muted);
+    font-size: 1.35rem;
+    line-height: 1;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .office-egg-close:hover {
+    background: rgba(232, 234, 240, 0.16);
+    color: var(--color-text);
+  }
+
+  .office-viewport {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    padding: 0.75rem 0.5rem 0.5rem;
+    background:
+      radial-gradient(ellipse 65% 65% at 50% 44%, rgba(245, 158, 11, 0.11) 0%, rgba(14, 165, 233, 0.04) 48%, transparent 78%),
+      linear-gradient(180deg, #041118 0%, #020b10 100%);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Base 760 x 490 exacta para alinear paredes SVG, piso diamante y props */
+  .pet-stage.office-scene {
+    --pet-scale: 1.05;
+    --pet-right: auto;
+    --pet-bottom: calc(64px * var(--pet-scale));
+    --kuki-size: calc(102px * var(--pet-scale));
+    --hashi-size: calc(90px * var(--pet-scale));
+    --pet-gap: calc(6px * var(--pet-scale));
+
+    position: relative;
+    width: calc(760px * var(--pet-scale));
+    height: calc(490px * var(--pet-scale));
+    flex-shrink: 0;
+    margin: 0 auto;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .room-shell {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Piso diamante alineado al SVG: T(380,168) R(700,320) B(380,472) L(60,320) */
+  .pet-stage.office-scene .pet__floor_scene {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+    clip-path: polygon(50% 34.29%, 92.11% 65.31%, 50% 96.33%, 7.89% 65.31%);
+  }
+
+  .pet-stage.office-scene .pet__floor_scene::before {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    background-color: #241812;
+    background-image: url("../../img/floor-2.jpg");
+    background-repeat: repeat;
+    background-size: calc(104px * var(--pet-scale)) calc(104px * var(--pet-scale));
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    transform-origin: 50% 60%;
+    transform: rotate(-25.4deg) skewX(39.2deg) scaleY(0.75);
+  }
+
+  .pet-stage.office-scene .pet__floor_scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(3, 16, 22, 0.34) 0%,
+      rgba(3, 16, 22, 0.06) 55%,
+      rgba(3, 16, 22, 0.24) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Haz de luz desde la ventana izquierda hacia el piso */
+  .room-light-beam {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    clip-path: polygon(15% 54.5%, 30% 43.5%, 64% 66%, 35% 84%);
+    background: linear-gradient(125deg, rgba(125, 211, 252, 0.16) 0%, rgba(125, 211, 252, 0.02) 72%, transparent 100%);
+    transition: background 0.35s ease, opacity 0.35s ease;
+  }
+
+  .office-scene[data-weather="sunset"] .room-light-beam {
+    background: linear-gradient(125deg, rgba(251, 146, 60, 0.28) 0%, rgba(245, 158, 11, 0.04) 75%, transparent 100%);
+  }
+
+  .office-scene[data-weather="rain"] .room-light-beam {
+    background: linear-gradient(125deg, rgba(148, 163, 184, 0.14) 0%, rgba(56, 189, 248, 0.02) 72%, transparent 100%);
+  }
+
+  .office-scene[data-weather="day"] .room-light-beam {
+    background: linear-gradient(125deg, rgba(254, 243, 199, 0.28) 0%, rgba(254, 249, 195, 0.04) 76%, transparent 100%);
+  }
+
+  /* Tooltip flotante compartido para ventana y diplomas */
+  .room-prop-tooltip {
+    position: absolute;
+    left: 50%;
+    top: -12px;
+    transform: translate(-50%, -4px);
+    padding: 2px 7px;
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    border-radius: 4px;
+    background: rgba(7, 20, 32, 0.94);
+    color: #ffe0a3;
+    font-family: var(--font-mono);
+    font-size: calc(10.5px * max(var(--pet-scale), 0.72));
+    line-height: 1.25;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    z-index: 15;
+  }
+
+  /* Ventana isométrica pared izquierda (-25.4deg) */
+  .room-window {
+      position: absolute;
+      left: 15%;
+      top: 33.6%;
+      width: 15%;
+      height: 22%;
+      z-index: 3;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      transform-origin: left top;
+      transform: skewY(-25.4deg);
+      transition: filter 0.2s ease;
+  }
+
+  .room-window:hover {
+    filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.55));
+  }
+
+  .room-window:hover .room-prop-tooltip,
+  .room-window:focus-visible .room-prop-tooltip {
+    opacity: 1;
+    transform: translate(-50%, -10px);
+  }
+
+  .room-window .room-prop-tooltip {
+    transform: translate(-50%, -4px) skewY(25.4deg);
+  }
+
+  .room-window:hover .room-prop-tooltip,
+  .room-window:focus-visible .room-prop-tooltip {
+    transform: translate(-50%, -10px) skewY(25.4deg);
+  }
+
+  .room-window-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Capas climáticas dentro del SVG de la ventana */
+  .win-sky,
+  .win-night-details,
+  .win-sun-sunset,
+  .win-sun-day,
+  .win-clouds,
+  .win-rain,
+  .win-city-lights {
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .office-scene[data-weather="night"] .win-sky--night,
+  .office-scene[data-weather="night"] .win-night-details,
+  .office-scene[data-weather="night"] .win-city-lights {
+    opacity: 1;
+  }
+
+  .office-scene[data-weather="sunset"] .win-sky--sunset,
+  .office-scene[data-weather="sunset"] .win-sun-sunset,
+  .office-scene[data-weather="sunset"] .win-city-lights {
+    opacity: 1;
+  }
+
+  .office-scene[data-weather="rain"] .win-sky--rain,
+  .office-scene[data-weather="rain"] .win-rain,
+  .office-scene[data-weather="rain"] .win-city-lights {
+    opacity: 1;
+  }
+
+  .office-scene[data-weather="day"] .win-sky--day,
+  .office-scene[data-weather="day"] .win-sun-day,
+  .office-scene[data-weather="day"] .win-clouds {
+    opacity: 1;
+  }
+
+  .win-star {
+    animation: room-star-twinkle 2.4s ease-in-out infinite;
+  }
+  .win-star--d2 { animation-delay: 0.7s; }
+  .win-star--d3 { animation-delay: 1.4s; }
+
+  @keyframes room-star-twinkle {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.3; }
+  }
+
+  .office-scene[data-weather="rain"] .win-rain line {
+    animation: room-rain-fall 0.65s linear infinite;
+  }
+  .office-scene[data-weather="rain"] .win-rain line:nth-child(even) {
+    animation-delay: 0.3s;
+  }
+
+  @keyframes room-rain-fall {
+    0%   { transform: translate(4px, -14px); opacity: 0; }
+    20%  { opacity: 0.9; }
+    100% { transform: translate(-12px, 34px); opacity: 0; }
+  }
+
+  /* 2 Títulos universitarios Duoc UC en pared derecha (+25.4deg) */
+  .room-diploma {
+    position: absolute;
+    z-index: 3;
+    padding: calc(4px * var(--pet-scale));
+    border: calc(3px * var(--pet-scale)) solid #d97706;
+    border-radius: 2px;
+    background: #fef3c7;
+    box-shadow:
+      inset 0 0 0 calc(2px * var(--pet-scale)) #78350f,
+      0 3px 6px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    transform-origin: left top;
+    transform: skewY(25.4deg);
+    transition: filter 0.18s ease, border-color 0.18s ease;
+  }
+
+  .room-diploma--analista {
+    left: 56.5%;
+    top: 13%;
+    width: 10%;
+    height: 13.8%;
+  }
+
+  .room-diploma--ingenieria {
+    left: 69.5%;
+    top: 22.2%;
+    width: 10.6%;
+    height: 14.6%;
+  }
+
+  .room-diploma:hover {
+    border-color: #fde047;
+    filter: drop-shadow(0 0 9px rgba(251, 191, 36, 0.65));
+  }
+
+  .room-diploma .room-prop-tooltip {
+    transform: translate(-50%, -4px) skewY(-25.4deg);
+  }
+
+  .room-diploma:hover .room-prop-tooltip,
+  .room-diploma:focus-visible .room-prop-tooltip {
+    opacity: 1;
+    transform: translate(-50%, -10px) skewY(-25.4deg);
+  }
+
+  .room-diploma-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10%;
+    width: 100%;
+    height: 100%;
+    padding: 8% 10%;
+    background: #fffbeb;
+  }
+
+  .room-diploma-crest {
+    width: 34%;
+    height: 14%;
+    border-radius: 1px;
+    background: linear-gradient(90deg, #f59e0b 0%, #f59e0b 55%, #0f172a 55%, #0f172a 100%);
+  }
+
+  .room-diploma-line {
+    width: 82%;
+    height: 7%;
+    background: #94a3b8;
+    border-radius: 1px;
+  }
+
+  .room-diploma-line--title {
+    width: 68%;
+    background: #1e293b;
+  }
+
+  .room-diploma-line--short {
+    width: 52%;
+    background: #cbd5e1;
+  }
+
+  .room-diploma-seal {
+    position: absolute;
+    left: 10%;
+    bottom: 12%;
+    width: 18%;
+    height: 22%;
+    border-radius: 50%;
+    background: #d97706;
+    box-shadow: 0 0 0 1px #92400e;
+  }
+
+  /* Escritorio + monitor interactivo + café pegado a la mesa */
+  .pet-stage.office-scene .pet__desk_wrap {
+    position: absolute;
+    z-index: 5;
+    left: 31%;
+    top: 20.5%;
+    width: 29.6%;
+    isolation: isolate;
+    pointer-events: none;
+  }
+
+  .pet-stage.office-scene .pet__desk_scene {
+    position: relative;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .pet__monitor_btn {
+      position: absolute;
+      top: 13%;
+      left: 34%;
+      width: 26%;
+      height: 21%;
+      padding: 6% 8%;
+      border: 0;
+      margin: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8%;
+      overflow: hidden;
+      background: linear-gradient(180deg, #06212e 0%, #03131a 100%);
+      transform: skewY(-26deg);
+      transform-origin: left bottom;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: filter 0.18s ease;
+  }
+
+  .pet__monitor_btn:hover {
+    filter: brightness(1.3);
+  }
+
+  .code-line {
+    display: block;
+    height: 10%;
+    border-radius: 1px;
+    background: #38bdf8;
+    opacity: 0.78;
+    transition: background-color 0.25s ease, width 0.25s ease;
+  }
+
+  .code-line--amber { width: 45%; background: #f59e0b; opacity: 0.95; }
+  .code-line--long  { width: 82%; background: #7dd3fc; }
+  .code-line--mid   { width: 60%; background: #34d399; }
+  .code-line--short { width: 38%; background: #cbd5e1; }
+  .code-line--cursor {
+    width: 16%;
+    background: #f59e0b;
+    animation: terminal-blink 1s step-end infinite;
+  }
+
+  .pet__monitor_btn[data-screen-mode="build"] {
+    background: linear-gradient(180deg, #052e16 0%, #021a0d 100%);
+  }
+  .pet__monitor_btn[data-screen-mode="build"] .code-line { background: #4ade80; }
+  .pet__monitor_btn[data-screen-mode="build"] .code-line--amber { width: 88%; background: #22c55e; }
+
+  .pet__monitor_btn[data-screen-mode="terminal"] {
+    background: linear-gradient(180deg, #1c1917 0%, #09090b 100%);
+  }
+  .pet__monitor_btn[data-screen-mode="terminal"] .code-line { background: #fbbf24; }
+
+  .pet__monitor_btn[data-screen-mode="matrix"] {
+    background: linear-gradient(180deg, #082f49 0%, #020617 100%);
+  }
+  .pet__monitor_btn[data-screen-mode="matrix"] .code-line { background: #22d3ee; }
+
+  .pet-stage.office-scene .pet__desk_coffee {
+    position: absolute;
+    left: 17%;
+    top: 37%;
+    right: auto;
+    bottom: auto;
+    width: 17.4%;
+    z-index: 4;
+  }
+
+  .pet-stage.office-scene .pet__desk_plant {
+    z-index: 4;
+    left: 63.5%;
+    top: 32.5%;
+    right: auto;
+    bottom: auto;
+    width: 8.2%;
+    transform-origin: center bottom;
+  }
+
+  .pet-stage.office-scene .pet__desk_plant.is-wiggling {
+    animation: plant-wiggle 0.45s ease;
+  }
+
+  @keyframes plant-wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25%      { transform: rotate(-7deg); }
+    50%      { transform: rotate(6deg); }
+    75%      { transform: rotate(-4deg); }
+  }
+
+  .pet-stage.office-scene .pet__desk_trash {
+    z-index: 4;
+    left: 56.5%;
+    top: 43%;
+    right: auto;
+    bottom: auto;
+    width: 7.2%;
+    pointer-events: none;
+  }
+
+  .pet-stage.office-scene .pet__desk_sand_box {
+    z-index: 6;
+    left: 25%;
+    top: 52.5%;
+    right: auto;
+    bottom: auto;
+    width: 13.5%;
+  }
+
+  .pet-stage.office-scene .pet__desk_plate {
+    z-index: 6;
+    left: 38.5%;
+    top: 61%;
+    right: auto;
+    bottom: auto;
+    width: 11.8%;
+  }
+
+  .pet-stage.office-scene .pet__desk_beds {
+    z-index: 6;
+    left: 53.5%;
+    top: 54%;
+    right: auto;
+    bottom: auto;
+    width: 22%;
+  }
+
+  .pet-stage.office-scene .pet-companion {
+    left: 38%;
+    right: auto;
+    bottom: calc(64px * var(--pet-scale));
+  }
+
+  /* Burbuja de reacción */
+  .pet__bubble {
+    position: absolute;
+    left: 50%;
+    top: -6px;
+    transform: translate(-50%, 0);
+    padding: 2px 7px;
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    border-radius: 4px;
+    background: rgba(7, 20, 32, 0.94);
+    color: #ffe0a3;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 12;
+  }
+
+  .pet__bubble--active {
+    animation: pet-bubble-pop 1.2s ease forwards;
+  }
+
+  @keyframes pet-bubble-pop {
+    0%   { opacity: 0; transform: translate(-50%, 6px) scale(0.85); }
+    18%  { opacity: 1; transform: translate(-50%, -6px) scale(1); }
+    75%  { opacity: 1; transform: translate(-50%, -14px) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -22px) scale(0.95); }
+  }
+
+  .office-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1.25rem;
+    padding: 0.65rem 0.95rem;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .office-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .office-hint {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-text-dim);
+  }
+
+  /* ==============================================================
+     VISOR INTERNO DE TÍTULOS UNIVERSITARIOS (#diploma-viewer)
+  ============================================================== */
+  .diploma-viewer {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(3, 16, 22, 0.92);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    overflow-y: auto;
+  }
+
+  .diploma-viewer[hidden] {
+    display: none !important;
+  }
+
+  .diploma-card {
+    width: min(100%, 620px);
+    margin: auto;
+    padding: 1rem 1.15rem;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+  }
+
+  .diploma-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .diploma-card h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.25rem;
+    color: var(--color-text);
+  }
+
+  .diploma-date {
+    margin: 0 0 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+
+  .diploma-frame {
+    position: relative;
+    display: block;
+    border: 4px solid #b45309;
+    border-radius: 4px;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 2px #fde68a, 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .diploma-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+  }
+
+  /* Máscara sutil sobre los dígitos de Registro N° */
+  .diploma-privacy-mask {
+    position: absolute;
+    left: 21%;
+    top: 73.2%;
+    width: 6.2%;
+    height: 2.7%;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .diploma-frame[data-diploma="ingenieria"] .diploma-privacy-mask {
+    top: 74.3%;
+  }
+
+  @media (max-width: 1099px) {
+    .pet-stage.office-scene { --pet-scale: 0.9; }
+  }
+
+  @media (max-width: 860px) {
+    .pet-stage.office-scene { --pet-scale: 0.72; }
+  }
+
+  @media (max-width: 768px) {
+    .office-viewport {
+      padding: 0.5rem 0.2rem;
+    }
+
+    .office-window-header {
+      flex-wrap: wrap;
+      gap: 0.35rem 0.45rem;
+    }
+
+    .office-window-title {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .office-status {
+      order: 6;
+      margin-left: 0;
+      width: 100%;
+    }
+
+    .diploma-viewer {
+      padding: 0.65rem;
+    }
+
+    .diploma-card {
+      padding: 0.9rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pet-stage.office-scene { --pet-scale: 0.48; }
+    .office-controls { padding: 0.65rem; }
+  }
+
+  @media (max-width: 420px) {
+    .pet-stage.office-scene { --pet-scale: 0.42; }
+  }
+
+  /* ==============================================================
+     ANIMACIONES DISCRETAS DE LOS SPRITES
+  ============================================================== */
   .pet[data-state="idle"] .pet__sprite {
     animation: pet-idle 2.8s steps(2) infinite;
   }
@@ -354,7 +1232,6 @@
     100% { transform: translate3d(0, var(--pet-sleep-offset, 0px), 0) scale(0.86); opacity: 0.96; }
   }
 
-  /* Interacción: comiendo/tomando agua en los platos */
   .pet__sprite--eat {
     animation: pet-eat 0.55s steps(2) infinite alternate;
   }
@@ -364,7 +1241,6 @@
     100% { transform: translate3d(0, 4px, 0) rotate(5deg); }
   }
 
-  /* Interacción: usando el arenero */
   .pet__sprite--sandbox {
     animation: pet-sandbox 0.45s steps(2) infinite alternate;
   }
@@ -379,11 +1255,14 @@
     .pet::after,
     .pet__flip,
     .pet__sprite,
-    .pet__desk_coffee {
+    .pet__bubble,
+    .pet__desk_coffee,
+    .code-line--cursor,
+    .win-star,
+    .win-rain line,
+    .pet__desk_plant.is-wiggling {
       animation: none !important;
       transition: none !important;
-      transform: none !important;
-      filter: none !important;
     }
     .pet[data-state="sleep"]::after {
       display: none;

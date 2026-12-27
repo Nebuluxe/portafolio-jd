@@ -1,15 +1,37 @@
 /* --------------------------------------------------------------
-   portafolio v2.3 — Terminal Bash animada (typewriter)
-   Escribe comandos reales del perfil en la columna derecha del Hero.
+   portafolio v3.0 — Terminal Bash animada (typewriter)
+   Escribe comandos concisos del perfil en la columna derecha del Hero.
 -------------------------------------------------------------- */
 
 const CMD_PROMPT = 'nebuluxe@dev:~$ ';
 const COMMANDS = [
   { cmd: 'whoami', out: 'Joaquín Andrés Díaz Silva — Ingeniero en Informática, Santiago, Chile' },
-  { cmd: 'cat role.txt', out: 'Desarrollador Full Stack .NET · Arquitectura de software · APIs · Integraciones empresariales' },
-  { cmd: 'ls integrations/', out: 'Transbank · Getnet · BCI Pagos · Klap · SII DTE · Dynamics GP · ZKTeco · PrestaShop · WooCommerce · VTEX · Mercado Público · WhatsApp Cloud API' },
-  { cmd: 'cat stack.txt', out: 'C# · .NET Framework 4.x · .NET 8 · ASP.NET Core · SQL Server · Dapper · ADO.NET · Oracle · MySQL · APIs REST' },
+  { cmd: 'cat role.txt', out: 'Desarrollador Full Stack .NET · Arquitectura de Software · APIs e Integraciones' },
+  { cmd: 'ls focus/', out: 'backend-dotnet/  rest-apis/  sql-server/  automations/  computer-vision/' },
+  { cmd: 'cat stack.txt', out: 'C# · .NET 8 · ASP.NET Core · SQL Server · Dapper · Python · JS · HTML · CSS' },
 ];
+
+export function renderStaticTerminal(output) {
+  if (!output) return;
+  output.textContent = '';
+  for (const c of COMMANDS) {
+    const line = document.createElement('div');
+    line.className = 'terminal-line';
+    const prompt = document.createElement('span');
+    prompt.className = 'terminal-prompt';
+    prompt.textContent = CMD_PROMPT;
+    const cmdSpan = document.createElement('span');
+    cmdSpan.textContent = c.cmd;
+    line.append(prompt, cmdSpan);
+    output.appendChild(line);
+    if (c.out) {
+      const res = document.createElement('div');
+      res.className = 'terminal-output';
+      res.textContent = c.out;
+      output.appendChild(res);
+    }
+  }
+}
 
 export function initTerminal() {
   const output = document.getElementById('terminal-output');
@@ -25,7 +47,6 @@ export function initTerminal() {
       cursor = document.createElement('span');
       cursor.className = 'terminal-cursor';
       cursor.setAttribute('aria-hidden', 'true');
-      cursor.textContent = '█';
     }
     return cursor;
   }
@@ -37,35 +58,43 @@ export function initTerminal() {
   }
 
   function scrollToBottom() {
-    output.scrollTop = output.scrollHeight;
+    const body = output.parentElement;
+    if (body) body.scrollTop = body.scrollHeight;
   }
 
-  function appendText(text) {
-    const span = document.createElement('span');
-    span.textContent = text;
-    output.appendChild(span);
-    if (cursor) output.appendChild(ensureCursor());
-    scrollToBottom();
-  }
+  async function typeLine(cmd, out, isLast) {
+    const line = document.createElement('div');
+    line.className = 'terminal-line';
 
-  async function typeLine(cmd, out) {
-    // Escribir prompt + comando letra por letra
-    const full = CMD_PROMPT + cmd;
-    for (let i = 0; i < full.length; i++) {
-      appendText(full[i]);
-      if (!reduce) await new Promise((r) => setTimeout(r, 28));
+    const promptSpan = document.createElement('span');
+    promptSpan.className = 'terminal-prompt';
+    line.appendChild(promptSpan);
+
+    const cmdSpan = document.createElement('span');
+    line.appendChild(cmdSpan);
+    line.appendChild(ensureCursor());
+    output.appendChild(line);
+
+    for (let i = 0; i < CMD_PROMPT.length; i++) {
+      promptSpan.textContent += CMD_PROMPT[i];
+      scrollToBottom();
+      if (!reduce) await new Promise((r) => setTimeout(r, 14));
     }
-    appendText('\n');
 
-    // Mostrar resultado (estático, sin typewriter)
+    for (let i = 0; i < cmd.length; i++) {
+      cmdSpan.textContent += cmd[i];
+      scrollToBottom();
+      if (!reduce) await new Promise((r) => setTimeout(r, 34));
+    }
+
     if (out) {
       const res = document.createElement('div');
       res.className = 'terminal-output';
       res.textContent = out;
       output.appendChild(res);
-      if (cursor) output.appendChild(ensureCursor());
-      appendText('\n');
-      if (!reduce) await new Promise((r) => setTimeout(r, 420));
+      output.appendChild(ensureCursor());
+      scrollToBottom();
+      if (!reduce && !isLast) await new Promise((r) => setTimeout(r, 380));
     }
   }
 
@@ -73,33 +102,21 @@ export function initTerminal() {
     if (active) return;
     active = true;
     clear();
-    for (const c of COMMANDS) {
-      await typeLine(c.cmd, c.out);
+    for (let i = 0; i < COMMANDS.length; i++) {
+      await typeLine(COMMANDS[i].cmd, COMMANDS[i].out, i === COMMANDS.length - 1);
     }
     active = false;
   }
 
-  btnRepeat.addEventListener('click', () => {
-    runSequence();
-  });
+  if (btnRepeat) {
+    btnRepeat.addEventListener('click', () => {
+      runSequence();
+    });
+  }
 
-  // Inicio automático
   if (!reduce) {
     runSequence();
   } else {
-    // Sin movimiento: mostrar todo estático de una vez
-    clear();
-    for (const c of COMMANDS) {
-      const line = document.createElement('div');
-      line.className = 'terminal-line';
-      line.innerHTML = `<span class="terminal-prompt">${CMD_PROMPT}</span><span>${c.cmd}</span>`;
-      output.appendChild(line);
-      if (c.out) {
-        const res = document.createElement('div');
-        res.className = 'terminal-output';
-        res.textContent = c.out;
-        output.appendChild(res);
-      }
-    }
+    renderStaticTerminal(output);
   }
 }
