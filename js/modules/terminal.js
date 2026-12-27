@@ -6,9 +6,9 @@
 const CMD_PROMPT = 'nebuluxe@dev:~$ ';
 const COMMANDS = [
   { cmd: 'whoami', out: 'Joaquín Andrés Díaz Silva — Ingeniero en Informática, Santiago, Chile' },
-  { cmd: 'cat role.txt', out: 'Desarrollador Full Stack .NET · Arquitectura de Software · APIs e Integraciones' },
-  { cmd: 'ls focus/', out: 'backend-dotnet/  rest-apis/  sql-server/  automations/  computer-vision/' },
-  { cmd: 'cat stack.txt', out: 'C# · .NET 8 · ASP.NET Core · SQL Server · Dapper · Python · JS · HTML · CSS' },
+  { cmd: 'cat role.txt', out: 'Desarrollador Full Stack (.NET · Rust · TypeScript) · Arquitectura & APIs' },
+  { cmd: 'ls focus/', out: 'dotnet/  rust-axum/  sveltekit/  postgres-rls/  docker/  computer-vision/' },
+  { cmd: 'cat stack.txt', out: 'C# · .NET 8 · Rust · TypeScript · SvelteKit · SQL Server · PostgreSQL · Redis · Docker' },
 ];
 
 export function renderStaticTerminal(output) {

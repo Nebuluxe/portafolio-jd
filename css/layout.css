@@ -260,12 +260,7 @@
   }
 
   .project-detail {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .detail-media {
-    height: 160px;
+    gap: 0;
   }
 
   .chip {

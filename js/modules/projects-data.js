@@ -1,10 +1,35 @@
 /* --------------------------------------------------------------
-   portafolio v2 — Datos de proyectos (detalle del diálogo)
+   portafolio v4.2 — Datos de proyectos (detalle del diálogo)
    Sin métricas inventadas ni código confidencial.
 -------------------------------------------------------------- */
 
 export const PROJECTS = [
   /* ── Proyectos personales y académicos ── */
+  {
+    id: 'condoplatform',
+    type: 'personal',
+    title: 'CondoPlatform — SaaS Multi-Tenant',
+    image: 'img/proyecto-condominio.png',
+    alt: 'Landing de CondoPlatform, plataforma SaaS multi-tenant para administración de condominios',
+    stack: [
+      'Rust',
+      'Axum',
+      'Tokio',
+      'SQLx',
+      'PostgreSQL (RLS)',
+      'Redis',
+      'SvelteKit',
+      'TypeScript',
+      'Tailwind CSS v4',
+      'Docker',
+      'Nginx',
+    ],
+    problema:
+      'Centralizar la administración integral de condominios y comunidades en Chile (Ley 21.442): finanzas de doble partida, gastos comunes prorrateados por alícuota, conciliación bancaria, conserjería en vivo, asambleas ponderadas y portales para residentes y trabajadores.',
+    enfoque:
+      'Plataforma SaaS multi-tenant en desarrollo con backend modular en Rust (Axum, Tokio, SQLx, workers y scheduler), aislamiento de datos por organización con PostgreSQL RLS y caché en Redis; frontend en SvelteKit (Svelte 5), TypeScript y Tailwind CSS v4 con controles de accesibilidad y despliegue containerizado con Docker Compose y Nginx.',
+    links: [],
+  },
   {
     id: 'api-body-scanner',
     type: 'personal',
@@ -45,7 +70,7 @@ export const PROJECTS = [
     problema:
       'Practicar lógica de programación y manipulación del DOM con proyectos pequeños y autónomos.',
     enfoque:
-      'Clones de juegos sencillos construidos con JavaScript, HTML y CSS vanilla; algunos títulos aún en desarrollo.',
+      'Clones de juegos sencillos construidos con JavaScript, HTML y CSS vanilla; también integrados como máquina arcade jugable dentro del Easter Egg mi-oficina.exe.',
     links: [
       { label: 'Código', url: 'https://github.com/Nebuluxe/games-js', type: 'code' },
       { label: 'Demo', url: 'https://nebuluxe.github.io/games-js/', type: 'demo' },
@@ -56,7 +81,7 @@ export const PROJECTS = [
     id: 'integracion-pos-erp',
     type: 'enterprise',
     title: 'Integración POS ↔ ERP',
-    image: 'img/sql-server.png',
+    image: '',
     alt: 'Diagrama de integración POS con ERP',
     stack: ['C#', '.NET', 'SQL Server', 'APIs REST'],
     problema:
@@ -69,7 +94,7 @@ export const PROJECTS = [
     id: 'apis-empresariales',
     type: 'enterprise',
     title: 'Arquitectura de APIs Empresariales',
-    image: 'img/dotnet-core.png',
+    image: '',
     alt: 'Arquitectura de APIs con .NET',
     stack: ['C#', 'ASP.NET Core', 'SQL Server', 'Dapper'],
     problema:
@@ -82,7 +107,7 @@ export const PROJECTS = [
     id: 'medios-de-pago',
     type: 'enterprise',
     title: 'Integración con Medios de Pago',
-    image: 'img/sql-server.png',
+    image: '',
     alt: 'Integración con pasarelas de pago',
     stack: ['C#', '.NET', 'APIs REST', 'SQL Server'],
     problema:

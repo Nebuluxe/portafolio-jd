@@ -1,6 +1,6 @@
 # portafolio-jd
 
-Portafolio profesional v3.0 de **Joaquín Andrés Díaz Silva** (Nebuluxe / Jdiaz) — Ingeniero en Informática y Desarrollador Full Stack (.NET / SQL Server) en Santiago, Chile.
+Portafolio profesional v4.2 de **Joaquín Andrés Díaz Silva** (Nebuluxe / Jdiaz) — Ingeniero en Informática y Desarrollador Full Stack (`.NET · Rust · TypeScript · SQL Server · PostgreSQL`) en Santiago, Chile.
 
 ## Estructura
 
@@ -8,13 +8,15 @@ Portafolio profesional v3.0 de **Joaquín Andrés Díaz Silva** (Nebuluxe / Jdia
 - `css/vars.css`, `css/base.css`, `css/layout.css`, `css/components.css`, `css/utilities.css` — CSS modular con variables y capas (`@layer`). Tema oscuro único.
 - `css/components/pet-companion.css` — estilos de la oficina pixel art en la esquina inferior derecha y del Easter Egg interactivo en pantalla completa.
 - `js/site.js` + `js/modules/*.js` — JavaScript modular (ES modules, sin bundler).
-- `img/` — assets optimizados del proyecto (iconos de tecnologías, capturas de ORUS, API Estimación Peso/Altura, Juegos JS, logos de Duoc UC y FolderSoft, muebles pixel art y sprites de Kuki y Hashi).
+- `img/` — assets optimizados del proyecto (iconos de tecnologías, capturas de CondoPlatform, ORUS, API Estimación Peso/Altura, Juegos JS, logos de Duoc UC y FolderSoft, muebles pixel art, sprites de Kuki y Hashi, máquina arcade Nebuluxe y diplomas).
 - `files/Joaquin-Diaz-CV.pdf` — CV descargable.
 
-## Características v4.0
+## Características v4.2
 
 - **Tema oscuro único** (`#031016` / `#03131a`) con acento ámbar cálido y contraste AA/AAA (texto oscuro `#031016` sobre botones primarios).
-- Hero con titular profesional, descripción orientada a arquitectura .NET e integraciones, y terminal Bash animada con efecto typewriter y prompt resaltado.
+- Hero con titular profesional, descripción orientada a `.NET`, `Rust`, `TypeScript`, plataformas SaaS multi-tenant e integraciones, y terminal Bash animada con efecto typewriter y prompt resaltado.
+- **Proyecto destacado `CondoPlatform`** (SaaS multi-tenant en desarrollo: Rust/Axum/Tokio/SQLx, PostgreSQL RLS, Redis, SvelteKit/Svelte 5/TypeScript/Tailwind v4, Docker/Nginx) integrado en una grilla `2×2` de proyectos personales junto a *API Estimación de Peso y Altura*, *ORUS* y *Juegos JS*.
+- **Stack Tecnológico actualizado** con iconos SVG inline (cero CDN externo) para Rust, SvelteKit, TypeScript, Tailwind CSS, PostgreSQL, Redis, Docker, Nginx y Playwright.
 - **Oficina pixel art en la esquina + Easter Egg isométrico (`mi-oficina.exe` v4.0)**: conserva la escena original fija en la esquina inferior derecha con el monitor `?mini=1` reflejando la landing en vivo. Al hacer clic se abre una habitación isométrica completa con:
   - Piso de madera en diamante con borde 3D y dos paredes traseras con zócalo.
   - **Ventana interactiva** con vista a la Cordillera de los Andes y 4 climas/horas (`Noche`, `Atardecer`, `Lluvia Lo-Fi`, `Día`) con haz de luz ambiental.
