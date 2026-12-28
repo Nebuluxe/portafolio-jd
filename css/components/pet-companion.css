@@ -871,13 +871,13 @@
     transition: background-color 0.25s ease, width 0.25s ease;
   }
 
-  .code-line--amber { width: 45%; background: #f59e0b; opacity: 0.95; }
+  .code-line--amber { width: 45%; background: var(--color-accent); opacity: 0.95; }
   .code-line--long  { width: 82%; background: #7dd3fc; }
   .code-line--mid   { width: 60%; background: #34d399; }
   .code-line--short { width: 38%; background: #cbd5e1; }
   .code-line--cursor {
     width: 16%;
-    background: #f59e0b;
+    background: var(--color-accent);
     animation: terminal-blink 1s step-end infinite;
   }
 

@@ -98,7 +98,7 @@ position: absolute;
   font-size: 0.8125rem;
   color: var(--color-accent);
   white-space: nowrap;
-  background: #f59e0b21;
+  background: #48c4ca2e;
   padding-left: 5px;
   padding-right: 5px;
   border-radius: 5px;
@@ -594,7 +594,7 @@ position: absolute;
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #f59e0b;
+  color: var(--color-accent);
   font-family: var(--font-mono);
   margin: 1rem 0 0.35rem;
   display: flex;
@@ -656,8 +656,8 @@ position: absolute;
 }
 
 .detail-links a:hover {
-  color: #f59e0b;
-  border-color: #f59e0b;
+  color: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 /* ---------- terminal (hero) ---------- */
@@ -744,7 +744,7 @@ position: absolute;
 }
 
 .terminal-prompt {
-  color: #f59e0b;
+  color: var(--color-accent);
 }
 
 .terminal-output {
@@ -773,8 +773,8 @@ position: absolute;
 }
 
 .terminal-footer .btn:hover {
-  color: #f59e0b;
-  border-color: #f59e0b;
+  color: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .terminal-cursor {
@@ -782,7 +782,7 @@ position: absolute;
   width: 8px;
   height: 1em;
   margin-left: 2px;
-  background: #f59e0b;
+  background: var(--color-accent);
   animation: terminal-blink 1s step-end infinite;
   vertical-align: middle;
 }

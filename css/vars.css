@@ -22,11 +22,11 @@
   --color-text-dim: #6b8a9e;
 
   /* Acento ámbar cálido (luz de la lámpara) */
-  --color-accent: #f59e0b;
-  --color-accent-hover: #fbbf24;
+  --color-accent: #48c4ca;
+  --color-accent-hover: #55b6c5;
   --color-accent-text: #031016;
   --color-accent-bg: rgba(245, 158, 11, 0.10);
-  --color-accent-border: rgba(245, 158, 11, 0.35);
+  --color-accent-border: #48c4ca;
 
   /* Tipografía */
   --font-sans: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;

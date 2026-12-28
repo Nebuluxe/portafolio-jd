@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Joaquín Andrés Díaz Silva</title>
+
+  <style>
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKxjPQ.ttf) format('truetype');
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 500;
+      font-display: block;
+      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8-qxjPQ.ttf) format('truetype');
+    }
+    @font-face {
+      font-family: 'Space Grotesk';
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url(https://fonts.gstatic.com/s/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj7oUUsj.ttf) format('truetype');
+    }
+    @font-face {
+      font-family: 'Space Grotesk';
+      font-style: normal;
+      font-weight: 500;
+      font-display: block;
+      src: url(https://fonts.gstatic.com/s/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj7aUUsj.ttf) format('truetype');
+    }
+    @font-face {
+      font-family: 'Space Grotesk';
+      font-style: normal;
+      font-weight: 600;
+      font-display: block;
+      src: url(https://fonts.gstatic.com/s/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj42Vksj.ttf) format('truetype');
+    }
+    @font-face {
+      font-family: 'Space Grotesk';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url(https://fonts.gstatic.com/s/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj4PVksj.ttf) format('truetype');
+    }
+
+    :root {
+      --bg: #ffffff;
+      --ink: #031016;
+      --ink-body: #1e2f3d;
+      --ink-muted: #4a6477;
+      --accent: #48c4ca;
+      --accent-text: #0b727b;
+      --accent-pill-bg: #eaf8f9;
+      --accent-pill-border: #bde6ea;
+      --divider: #d6e4eb;
+      --font-sans: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'Segoe UI Mono', Consolas, monospace;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background: var(--bg);
+      color: var(--ink-body);
+      font-family: var(--font-sans);
+      font-size: 8.45pt;
+      line-height: 1.35;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "clig" 0;
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 11mm 12.5mm 9.5mm;
+      background:
+        linear-gradient(90deg, #031016 0%, #031016 32%, #48c4ca 32%, #48c4ca 100%) top left / 100% 4px no-repeat,
+        var(--bg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    a {
+      color: var(--accent-text);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── Header ── */
+    .cv-header {
+      padding-bottom: 6pt;
+      margin-bottom: 7.5pt;
+      border-bottom: 1.5pt solid var(--ink);
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 7pt;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-text);
+      margin-bottom: 2.5pt;
+    }
+
+    h1 {
+      font-family: var(--font-sans);
+      font-size: 21pt;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--ink);
+      margin-bottom: 3pt;
+    }
+
+    .accent-dot {
+      color: var(--accent);
+    }
+
+    .headline {
+      font-family: var(--font-sans);
+      font-size: 9.35pt;
+      font-weight: 600;
+      color: var(--accent-text);
+      letter-spacing: -0.01em;
+      margin-bottom: 4.5pt;
+    }
+
+    .contact-row {
+      font-size: 7.8pt;
+      color: var(--ink-muted);
+      line-height: 1.42;
+    }
+
+    .contact-row a {
+      color: var(--ink-body);
+      font-weight: 500;
+    }
+
+    .sep {
+      color: var(--accent);
+      margin: 0 4.5pt;
+      font-weight: 600;
+    }
+
+    /* ── Main & Sections ── */
+    main {
+      flex: 1 1 auto;
+    }
+
+    section {
+      margin-bottom: 9.5pt;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-family: var(--font-sans);
+      font-size: 8.6pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      border-left: 2.6pt solid var(--accent);
+      padding-left: 5.5pt;
+      padding-bottom: 2.2pt;
+      border-bottom: 0.75pt solid var(--divider);
+      margin-bottom: 5pt;
+      line-height: 1.15;
+    }
+
+    .summary {
+      font-size: 8.35pt;
+      line-height: 1.42;
+      color: var(--ink-body);
+      text-align: left;
+    }
+
+    /* ── Entry header row (role/project/degree + right mono pill) ── */
+    .entry {
+      margin-bottom: 5.5pt;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8pt;
+      margin-bottom: 1pt;
+    }
+
+    h3 {
+      font-family: var(--font-sans);
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .entry-sub {
+      font-size: 7.75pt;
+      color: var(--ink-muted);
+      margin-bottom: 3pt;
+      line-height: 1.3;
+    }
+
+    .entry-stack {
+      font-family: var(--font-mono);
+      font-size: 6.8pt;
+      font-weight: 500;
+      color: var(--accent-text);
+      margin-bottom: 2.5pt;
+      line-height: 1.32;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 6.9pt;
+      font-weight: 500;
+      color: var(--accent-text);
+      background: var(--accent-pill-bg);
+      border: 0.6pt solid var(--accent-pill-border);
+      border-radius: 3pt;
+      padding: 1.2pt 5pt;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    a.pill:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ── Lists (native markers, zero position:relative so PDF reading order stays strictly linear) ── */
+    ul.bullets {
+      list-style-type: disc;
+      padding-left: 11pt;
+      margin: 0;
+    }
+
+    ul.bullets li {
+      margin-bottom: 2.8pt;
+      font-size: 8.2pt;
+      line-height: 1.35;
+      color: var(--ink-body);
+    }
+
+    ul.bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    ul.bullets li::marker {
+      color: var(--accent);
+      font-size: 7.6pt;
+    }
+
+    ul.bullets li strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* ── Skills semantic table (clean row-by-row ATS extraction) ── */
+    table.skills-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table.skills-table tr {
+      border-bottom: 0.5pt solid #e8f0f4;
+    }
+
+    table.skills-table tr:last-child {
+      border-bottom: none;
+    }
+
+    table.skills-table th {
+      width: 136pt;
+      text-align: left;
+      vertical-align: top;
+      font-family: var(--font-sans);
+      font-size: 7.75pt;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 3pt 8pt 3pt 0;
+      line-height: 1.34;
+    }
+
+    table.skills-table td {
+      text-align: left;
+      vertical-align: top;
+      font-size: 7.75pt;
+      color: var(--ink-body);
+      padding: 3pt 0;
+      line-height: 1.34;
+    }
+
+    /* ── Education & Certifications ── */
+    .edu-entry {
+      margin-bottom: 4pt;
+    }
+
+    .edu-entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-meta {
+      font-size: 7.75pt;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    .edu-meta em {
+      font-style: normal;
+      color: var(--accent-text);
+      font-weight: 500;
+    }
+
+    .cert-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8pt;
+    }
+
+    .cert-name {
+      font-size: 8.3pt;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* ── Footer ── */
+    .cv-footer {
+      margin-top: auto;
+      padding-top: 4.5pt;
+      border-top: 0.6pt solid var(--divider);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 6.8pt;
+      color: var(--ink-muted);
+    }
+
+    @media screen {
+      html,
+      body {
+        background: #071420;
+      }
+
+      .page {
+        margin: 20px auto;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="cv-header">
+      <p class="kicker">Ingeniería en Informática · Santiago, Chile</p>
+      <h1>Joaquín Andrés Díaz Silva<span class="accent-dot">.</span></h1>
+      <p class="headline">Desarrollador Full Stack (.NET · Rust · TypeScript) | Arquitectura de Software, SaaS Multi-Tenant &amp; APIs</p>
+      <p class="contact-row">
+        Santiago, Chile<span class="sep">|</span><a href="tel:+56958249811">+56 9 5824 9811</a><span class="sep">|</span><a href="mailto:jadiazs2003@gmail.com">jadiazs2003@gmail.com</a>
+      </p>
+      <p class="contact-row">
+        <a href="https://www.linkedin.com/in/joaquin-diaz-a6ba2b186/">linkedin.com/in/joaquin-diaz-a6ba2b186</a><span class="sep">|</span><a href="https://github.com/Nebuluxe">github.com/Nebuluxe</a><span class="sep">|</span><a href="https://nebuluxe.github.io/portafolio-jd/">nebuluxe.github.io/portafolio-jd/</a>
+      </p>
+    </header>
+
+    <main>
+      <section aria-labelledby="sec-perfil">
+        <h2 id="sec-perfil">Perfil Profesional</h2>
+        <p class="summary">
+          Ingeniero en Informática y Analista Programador con más de 4 años de experiencia diseñando y desarrollando software empresarial, plataformas SaaS multi-tenant e integraciones de extremo a extremo. Especializado en arquitectura backend, APIs RESTful, optimización de bases de datos relacionales y automatización de procesos con .NET y SQL Server, complementado con arquitectura moderna en Rust, TypeScript, SvelteKit, PostgreSQL (RLS), Redis y Docker.
+        </p>
+      </section>
+
+      <section aria-labelledby="sec-experiencia">
+        <h2 id="sec-experiencia">Experiencia Laboral</h2>
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Desarrollador de Software Full Stack — FolderSoft</h3>
+            <span class="pill">2022 – Actualidad</span>
+          </div>
+          <p class="entry-sub">Santiago, Chile</p>
+          <ul class="bullets">
+            <li><strong>Desarrollo Full Stack &amp; APIs:</strong> Desarrollo y mantención de software empresarial, APIs RESTful e interfaces web operativas bajo arquitectura modular y por capas en el ecosistema .NET y bases de datos relacionales.</li>
+            <li><strong>Integraciones Empresariales (POS ↔ ERP):</strong> Diseño e implementación de integraciones bidireccionales entre sistemas de punto de venta, plataformas de gestión comercial y ERP, evitando duplicación de datos y procesos manuales.</li>
+            <li><strong>Medios de Pago &amp; Facturación:</strong> Conexión de sistemas comerciales con pasarelas de pago y servicios de facturación electrónica (DTE), implementando validación de respuestas, reintentos y trazabilidad operativa.</li>
+            <li><strong>Datos, Automatización &amp; Calidad:</strong> Modelado relacional, optimización de consultas, automatización de procesos en segundo plano y trabajo iterativo bajo metodologías ágiles (Scrum) y control de versiones (Git).</li>
+          </ul>
+        </article>
+      </section>
+
+      <section aria-labelledby="sec-proyectos">
+        <h2 id="sec-proyectos">Proyectos Destacados</h2>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>CondoPlatform — Plataforma SaaS Multi-Tenant</h3>
+            <span class="pill">Proyecto Propio · En desarrollo</span>
+          </div>
+          <p class="entry-stack">Rust · Axum · Tokio · SQLx · PostgreSQL (RLS) · Redis · SvelteKit (Svelte 5) · TypeScript · Tailwind CSS v4 · Docker · Nginx</p>
+          <ul class="bullets">
+            <li>Plataforma integral para administración de condominios en Chile (Ley 21.442): contabilidad de doble partida, gastos comunes por alícuota, conciliación bancaria, conserjería, asambleas ponderadas y portales.</li>
+            <li>Backend modular en Rust con aislamiento multi-tenant mediante PostgreSQL RLS, workers, patrón Outbox, seguridad (Argon2id, RBAC, cookies HttpOnly), caché en Redis, pruebas con Playwright/Vitest y despliegue containerizado con Docker Compose y Nginx.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>ORUS &amp; API Body Scanner — Visión por Computador (IA)</h3>
+            <a class="pill" href="https://github.com/Nebuluxe">github.com/Nebuluxe</a>
+          </div>
+          <p class="entry-stack">Python · OpenCV · YOLOv8 · TensorFlow · Flask</p>
+          <ul class="bullets">
+            <li>Desarrollo de <strong>ORUS</strong> (detección perimetral de personas con YOLOv8/OpenCV, reconocimiento facial de residentes y alertas con evidencia en Telegram) y <strong>API Body Scanner</strong> (estimación de estatura y peso desde imágenes con TensorFlow expuesto en Flask).</li>
+          </ul>
+        </article>
+      </section>
+
+      <section aria-labelledby="sec-habilidades">
+        <h2 id="sec-habilidades">Habilidades Técnicas</h2>
+        <table class="skills-table">
+          <tbody>
+            <tr>
+              <th scope="row">Lenguajes &amp; Backend</th>
+              <td>C#, .NET (Framework 4.x, .NET Core, .NET 8+), ASP.NET Core MVC, Web API, Rust (Axum, Tokio, SQLx), Python (Flask), APIs RESTful, Workers, Webhooks</td>
+            </tr>
+            <tr>
+              <th scope="row">Frontend</th>
+              <td>TypeScript, SvelteKit (Svelte 5), Tailwind CSS v4, Vite, JavaScript (ES6+), HTML5, CSS3, jQuery, Bootstrap&nbsp;5</td>
+            </tr>
+            <tr>
+              <th scope="row">Bases de Datos &amp; Caché</th>
+              <td>Microsoft SQL Server, PostgreSQL (Multi-tenant RLS), Redis, Dapper, ADO.NET, MySQL, Oracle, S3&nbsp;/&nbsp;MinIO</td>
+            </tr>
+            <tr>
+              <th scope="row">Infraestructura, Seguridad &amp; QA</th>
+              <td>Docker, Docker Compose, Nginx, Git, GitHub Actions, Playwright, Vitest, Selenium, Postman, Apidog, Argon2id, RBAC, Outbox, Visual Studio, VS Code, SSMS, Scrum, POO</td>
+            </tr>
+            <tr>
+              <th scope="row">Integraciones &amp; IA</th>
+              <td>APIs REST, Webhooks, Pasarelas de Pago y POS, Facturación Electrónica (DTE), Integración POS ↔ ERP, Colas y Procesos Asíncronos, Multi-tenancy (RLS), OpenCV, YOLOv8, TensorFlow</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="sec-educacion">
+        <h2 id="sec-educacion">Educación</h2>
+        <article class="edu-entry">
+          <div class="entry-head">
+            <h3>Ingeniería en Informática — Duoc UC</h3>
+            <span class="pill">2020 – 2024</span>
+          </div>
+          <p class="edu-meta">Santiago, Chile · <em>Aprobado con Dos Votos de Distinción</em></p>
+        </article>
+        <article class="edu-entry">
+          <div class="entry-head">
+            <h3>Analista Programador Computacional — Duoc UC</h3>
+            <span class="pill">2020 – 2022</span>
+          </div>
+          <p class="edu-meta">Santiago, Chile · <em>Aprobado con Dos Votos de Distinción</em></p>
+        </article>
+      </section>
+
+      <section aria-labelledby="sec-certificaciones">
+        <h2 id="sec-certificaciones">Certificaciones</h2>
+        <div class="cert-row">
+          <span class="cert-name">Scrum Foundation Professional Certificate (SFPC)</span>
+          <span class="pill">ID: 86576593</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="cv-footer">
+      <span>Joaquín Andrés Díaz Silva — CV</span>
+      <span>Página 1 de 1</span>
+    </footer>
+  </div>
+</body>
+</html>
