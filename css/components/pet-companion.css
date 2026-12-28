@@ -55,7 +55,7 @@
 
   .pet__prop_btn:hover,
   .pet:hover .pet__sprite {
-    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.55));
+    filter: drop-shadow(0 0 8px #49f6ffb4);
   }
 
   .pet__prop_btn:focus-visible,
@@ -314,7 +314,7 @@
     right: calc(14px * var(--pet-scale));
     bottom: calc(336px * var(--pet-scale) + env(safe-area-inset-bottom));
     padding: 0.25rem 0.6rem;
-    border: 1px solid rgba(245, 158, 11, 0.45);
+    border: 1px solid #48c4ca;
     border-radius: var(--radius-sm);
     background: rgba(7, 20, 32, 0.92);
     color: #ffe0a3;
@@ -609,7 +609,7 @@
     top: -12px;
     transform: translate(-50%, -4px);
     padding: 2px 7px;
-    border: 1px solid rgba(245, 158, 11, 0.55);
+    border: 1px solid #49f6ffb4;
     border-radius: 4px;
     background: rgba(7, 20, 32, 0.94);
     color: #ffe0a3;
@@ -641,7 +641,7 @@
   }
 
   .room-window:hover {
-    filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.55));
+    filter: drop-shadow(0 0 10px #49f6ffb4);
   }
 
   .room-window:hover .room-prop-tooltip,
@@ -781,7 +781,7 @@
   .room-arcade:hover,
   .room-arcade:focus-visible {
     outline: none;
-    filter: drop-shadow(0 0 11px rgba(245, 158, 11, 0.65)) drop-shadow(0 0 6px rgba(56, 189, 248, 0.45));
+    filter: drop-shadow(0 0 11px #49f6ffb4) drop-shadow(0 0 6px rgba(56, 189, 248, 0.45));
     transform: translateY(-2px);
   }
 
@@ -805,7 +805,7 @@
   .room-diploma:hover,
   .room-diploma:focus-visible {
     outline: none;
-    filter: drop-shadow(0 0 9px rgba(251, 191, 36, 0.72));
+    filter: drop-shadow(0 0 9px #49f6ffb4);
     transform: translateY(-2px);
   }
 
@@ -978,7 +978,7 @@
     top: -6px;
     transform: translate(-50%, 0);
     padding: 2px 7px;
-    border: 1px solid rgba(245, 158, 11, 0.55);
+    border: 1px solid #49f6ffb4;
     border-radius: 4px;
     background: rgba(7, 20, 32, 0.94);
     color: #ffe0a3;
@@ -1052,7 +1052,7 @@
     width: min(100%, 620px);
     margin: auto;
     padding: 1rem 1.15rem;
-    border: 1px solid rgba(245, 158, 11, 0.45);
+    border: 1px solid #48c4ca;
     border-radius: var(--radius);
     background: var(--color-surface);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
