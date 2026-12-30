@@ -585,20 +585,6 @@
     pointer-events: none;
   }
 
-  /* Alfombra central isométrica */
-  .office-rug {
-    position: absolute;
-    left: 32%;
-    top: 53%;
-    width: 37%;
-    height: auto;
-    z-index: 2;
-    pointer-events: none;
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
-    opacity: 0.96;
-  }
-
   /* Haz de luz desde la ventana izquierda hacia el piso */
   .room-light-beam {
     position: absolute;
