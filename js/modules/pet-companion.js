@@ -13,6 +13,7 @@ const STATE_ASSET_MAP = {
   kuki: {
     idle: 'img/pet/kuki/idle.png',
     walk: 'img/pet/kuki/walk.png',
+    walk1: 'img/pet/kuki/walk-1.png',
     jump: 'img/pet/kuki/jump.png',
     grooming: 'img/pet/kuki/grooming.png',
     stretch: 'img/pet/kuki/stretch.png',
@@ -23,6 +24,7 @@ const STATE_ASSET_MAP = {
   hashi: {
     idle: 'img/pet/hashi/idle.png',
     walk: 'img/pet/hashi/walk.png',
+    walk1: 'img/pet/hashi/walk-1.png',
     jump: 'img/pet/hashi/jump.png',
     grooming: 'img/pet/hashi/grooming.png',
     stretch: 'img/pet/hashi/stretch.png',
@@ -88,7 +90,128 @@ const WEATHERS = [
 ];
 
 const SCREEN_MODES = ['code', 'build', 'terminal', 'matrix'];
-const DISCOVERY_TOTAL = 8;
+const DISCOVERY_TOTAL = 12;
+
+const PERSON_ASSET_MAP = {
+  jd: {
+    idle: 'img/person/jd/idle.png',
+    greet: 'img/person/jd/greet.png',
+    walk1: 'img/person/jd/walk-1.png',
+    walk2: 'img/person/jd/walk-2.png',
+    petCat: 'img/person/jd/pet-cat.png',
+    sitPc: 'img/person/jd/sit-pc.png',
+    arcade: 'img/person/jd/arcade.png',
+    coffee: 'img/person/jd/coffee.png',
+    lookBack: 'img/person/jd/look-back.png',
+    plant: 'img/person/jd/plant.png'
+  },
+  mc: {
+    idle: 'img/person/mc/idle.png',
+    greet: 'img/person/mc/greet.png',
+    walk1: 'img/person/mc/walk-1.png',
+    walk2: 'img/person/mc/walk-2.png',
+    petCat: 'img/person/mc/pet-cat.png',
+    sitPc: 'img/person/mc/sit-pc.png',
+    arcade: 'img/person/mc/arcade.png',
+    coffee: 'img/person/mc/coffee.png',
+    lookBack: 'img/person/mc/look-back.png',
+    plant: 'img/person/mc/plant.png'
+  },
+  couple: 'img/person/couple/couple-hug.png'
+};
+
+const PERSON_STATE_LABELS = {
+  idle: 'atento',
+  walk: 'andando',
+  greet: 'hola',
+  petCat: 'mimos',
+  sitPc: 'en PC',
+  arcade: 'arcade',
+  coffee: 'café',
+  lookBack: 'mirando',
+  plant: 'regando',
+  hug: 'abrazados ♥'
+};
+
+const PERSON_BUBBLES = {
+  greet: ['¡hola! ✌️', 'hey!', '¡bienvenido!'],
+  pc: ['npm run dev', 'dotnet run!', '0 errors ✓', 'commit!'],
+  arcade: ['¡un crédito!', 'GG!', 'combo x5'],
+  coffee: ['☕ rico café', 'energia +1', 'pausa dev'],
+  plant: ['🌿 listo!', 'agüita!'],
+  window: ['qué vista!', 'lindo cielo', '🏔️'],
+  diploma: ['Duoc UC 🎓', '¡logrado!'],
+  petCat: ['miau bebé ♥', 'qué lindo!', 'purr~'],
+  lampOn: ['💡 luz cálida', 'más acogedor'],
+  lampOff: ['🌙 modo dark', 'ambiente dev'],
+  hug: ['♥', 'te amo!', 'nosotros ♥'],
+  vip: ['★ ¡VIP! ♥', '¡lo lograste!']
+};
+
+const PERSON_CONFIG = {
+  jd: {
+    label: 'JD',
+    speed: 78,
+    homeSpot: 'rugLeft',
+    spotWeights: { rugLeft: 18, pc: 24, arcade: 16, coffee: 12, window: 10, diploma: 8, plant: 4, petCat: 8 }
+  },
+  mc: {
+    label: 'Melanie',
+    speed: 74,
+    homeSpot: 'rugRight',
+    spotWeights: { rugRight: 18, pc: 12, arcade: 12, coffee: 18, window: 12, diploma: 8, plant: 10, petCat: 10 }
+  }
+};
+
+const PERSON_SPOTS = {
+  rugLeft:  { xPct: 0.45, yPct: 0.74, faceDir: 1,  actions: ['idle', 'coffee', 'greet'] },
+  rugRight: { xPct: 0.56, yPct: 0.74, faceDir: -1, actions: ['idle', 'coffee', 'greet'] },
+  pc:       { xPct: 0.468, yPct: 0.548, faceDir: 1, actions: ['sitPc'], exclusive: true, zIndexOverride: 375 },
+  arcade:   { xPct: 0.71, yPct: 0.67, faceDir: 1,  actions: ['arcade'], exclusive: true },
+  coffee:   { xPct: 0.24, yPct: 0.64, faceDir: 1,  actions: ['coffee'], exclusive: true },
+  window:   { xPct: 0.23, yPct: 0.59, faceDir: 1,  actions: ['lookBack'], exclusive: true },
+  diploma:  { xPct: 0.64, yPct: 0.55, faceDir: -1, actions: ['lookBack'] },
+  plant:    { xPct: 0.568, yPct: 0.545, faceDir: 1,  actions: ['plant'], exclusive: true },
+  petCat:   { dynamicCat: true, actions: ['petCat'], exclusive: true }
+};
+
+const PERSON_DURATIONS = {
+  idle:     [3400, 6200],
+  greet:    [2000, 2800],
+  petCat:   [2800, 4000],
+  sitPc:    [6500, 11000],
+  arcade:   [5000, 8500],
+  coffee:   [3800, 6200],
+  lookBack: [3600, 6000],
+  plant:    [3200, 4800]
+};
+
+const PERSON_CLASS_STATE = {
+  idle: 'idle',
+  walk: 'walk',
+  greet: 'greet',
+  petCat: 'pet-cat',
+  sitPc: 'sit-pc',
+  arcade: 'arcade',
+  coffee: 'coffee',
+  lookBack: 'look-back',
+  plant: 'plant',
+  hug: 'hug'
+};
+
+let personSpritesPreloaded = false;
+function preloadPersonSprites() {
+  if (personSpritesPreloaded) return;
+  personSpritesPreloaded = true;
+  ['jd', 'mc'].forEach((k) => {
+    Object.values(PERSON_ASSET_MAP[k]).forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  });
+  const coupleImg = new Image();
+  coupleImg.src = PERSON_ASSET_MAP.couple;
+}
 
 const PROP_TARGETS = {
   food: {
@@ -352,6 +475,7 @@ function createPetScene(stage, options = {}) {
 
   const pets = {};
   let paused = false;
+  let peopleCtrl = null;
 
   const exclusiveGroups = {
     food: 'plates',
@@ -370,9 +494,13 @@ function createPetScene(stage, options = {}) {
 
   function updateStatus() {
     if (!statusEl) return;
-    const parts = ['kuki', 'hashi']
+    const parts = [];
+    if (peopleCtrl) {
+      parts.push(...peopleCtrl.getStatusParts());
+    }
+    ['kuki', 'hashi']
       .filter((k) => pets[k])
-      .map((k) => `${pets[k].cfg.label}: ${STATE_LABELS[pets[k].state] || pets[k].state}`);
+      .forEach((k) => parts.push(`${pets[k].cfg.label}: ${STATE_LABELS[pets[k].state] || pets[k].state}`));
     statusEl.textContent = parts.join(' · ');
   }
 
@@ -449,6 +577,10 @@ function createPetScene(stage, options = {}) {
       clearTimeout(s.timer);
       s.timer = null;
     }
+    if (s.walkInterval) {
+      clearInterval(s.walkInterval);
+      s.walkInterval = null;
+    }
   }
 
   function isGroupOccupiedByOther(gender, spotKey) {
@@ -498,12 +630,21 @@ function createPetScene(stage, options = {}) {
       const moveMs = Math.max(550, Math.round((dist / (s.cfg.speed * scale)) * 1000));
       const walkDir = dx < -2 ? -1 : dx > 2 ? 1 : s.dir;
 
+      s.walkFrame = 0;
       applyVisualState(s, 'walk', walkDir);
       s.el.style.setProperty('--pet-move-ms', `${moveMs}ms`);
       s.el.style.setProperty('--pet-x', `${coords.x}px`);
       s.el.style.setProperty('--pet-y', `${coords.y}px`);
       s.x = coords.x;
       s.y = coords.y;
+
+      s.walkInterval = setInterval(() => {
+        s.walkFrame = s.walkFrame === 0 ? 1 : 0;
+        const nextSrc = s.walkFrame === 0 ? s.assets.walk : (s.assets.walk1 || s.assets.walk);
+        if (!s.sprite.src.endsWith(nextSrc)) {
+          s.sprite.src = nextSrc;
+        }
+      }, 190);
 
       s.timer = setTimeout(() => {
         arriveAndAct(gender, spotKey, actionName, coords.faceDir, bubbleKind);
@@ -522,6 +663,7 @@ function createPetScene(stage, options = {}) {
     const s = pets[gender];
     if (!s) return;
 
+    clearTimer(s);
     s.spotKey = spotKey;
     s.targetSpotKey = null;
     s.el.style.setProperty('--pet-move-ms', '0ms');
@@ -613,6 +755,7 @@ function createPetScene(stage, options = {}) {
     if (onScore) onScore(1);
     if (onDiscover) onDiscover('coffee');
     triggerReaction(target, 'jump', 'coffee');
+    peopleCtrl?.sendToCoffee();
   }
 
   function sendToMonitor() {
@@ -621,6 +764,7 @@ function createPetScene(stage, options = {}) {
     if (onScore) onScore(1);
     if (onDiscover) onDiscover('monitor');
     triggerReaction(target, 'idle', 'monitor');
+    peopleCtrl?.sendToWork();
   }
 
   function sendToPlant() {
@@ -628,11 +772,15 @@ function createPetScene(stage, options = {}) {
     sfx?.play('plant');
     if (onScore) onScore(1);
     triggerReaction(target, 'stretch', 'plant');
+    peopleCtrl?.sendToPlant();
   }
 
   function reactToWeather(weatherObj) {
     sfx?.play('weather');
     if (onDiscover) onDiscover('window');
+    if (weatherObj.id === 'night' || weatherObj.id === 'rain') {
+      stage.dataset.lamp = 'on';
+    }
     if (weatherObj.id === 'rain') {
       const target = pets.hashi || pets.kuki;
       moveToAndAct(target.gender, 'bed', 'sleep', weatherObj.bubble);
@@ -646,6 +794,7 @@ function createPetScene(stage, options = {}) {
     } else {
       triggerReaction(pickRandom(Object.values(pets)), 'stretch', weatherObj.bubble);
     }
+    peopleCtrl?.sendToWindow();
   }
 
   function celebrateVip() {
@@ -653,12 +802,14 @@ function createPetScene(stage, options = {}) {
     Object.values(pets).forEach((s) => {
       triggerReaction(s, 'jump', 'vip');
     });
+    peopleCtrl?.celebrateVip();
   }
 
   function celebrateArcade() {
     sfx?.play('pet');
     const target = pickRandom(Object.values(pets));
     triggerReaction(target, 'jump', 'arcadeReturn');
+    peopleCtrl?.sendToArcade();
   }
 
   function sendToRoam() {
@@ -668,6 +819,7 @@ function createPetScene(stage, options = {}) {
       const safeSpot = s.cfg.spots[pick]?.prop && !getVisiblePropEl(s.cfg.spots[pick].prop) ? 'home' : pick;
       moveToAndAct(s.gender, safeSpot, pickRandom(s.cfg.spots[safeSpot].actions), 'roam');
     });
+    peopleCtrl?.sendToRoam();
   }
 
   petEls.forEach((petEl) => {
@@ -690,7 +842,9 @@ function createPetScene(stage, options = {}) {
       x: 0,
       y: cfg.yOffset,
       dir: gender === 'kuki' ? 1 : -1,
-      timer: null
+      walkFrame: 0,
+      timer: null,
+      walkInterval: null
     };
 
     const s = pets[gender];
@@ -731,14 +885,519 @@ function createPetScene(stage, options = {}) {
     }
   }
 
+  function createPeopleController() {
+    const peopleWrap = stage.querySelector('.office-people');
+    if (!peopleWrap) return null;
+
+    const coupleEl = peopleWrap.querySelector('.person--couple');
+    const coupleBubble = coupleEl?.querySelector('.person__bubble') || null;
+    const people = {};
+    let hugging = false;
+    let hugTimer = null;
+
+    function getStageDims() {
+      const scale = getScale();
+      return {
+        scale,
+        w: stage.clientWidth || Math.round(760 * scale),
+        h: stage.clientHeight || Math.round(490 * scale)
+      };
+    }
+
+    function showPersonBubble(elBubble, kind) {
+      if (!elBubble) return;
+      const list = PERSON_BUBBLES[kind] || PERSON_BUBBLES.greet;
+      elBubble.textContent = pickRandom(list);
+      elBubble.classList.remove('pet__bubble--active');
+      void elBubble.offsetWidth;
+      elBubble.classList.add('pet__bubble--active');
+    }
+
+    function clearPersonTimers(p) {
+      if (p.timer) { clearTimeout(p.timer); p.timer = null; }
+      if (p.walkInterval) { clearInterval(p.walkInterval); p.walkInterval = null; }
+    }
+
+    function setZIndex(el, footY, scale, override = null) {
+      if (typeof override === 'number') {
+        el.style.zIndex = String(override);
+      } else {
+        el.style.zIndex = String(100 + Math.round(footY / Math.max(scale, 0.1)));
+      }
+    }
+
+    function applyPersonVisual(p, stateName, faceDir, zOverride = null) {
+      const assets = p.assets;
+      const cssState = PERSON_CLASS_STATE[stateName] || 'idle';
+      let src = assets[stateName] || assets.idle;
+      if (stateName === 'walk') {
+        src = p.walkFrame === 0 ? assets.walk1 : assets.walk2;
+      }
+      p.sprite.onerror = () => { p.sprite.src = assets.idle; };
+      if (!p.sprite.src.endsWith(src)) {
+        p.sprite.src = src;
+      }
+      p.sprite.className = `person__sprite person__sprite--${cssState}`;
+      p.el.dataset.state = cssState;
+      p.state = stateName;
+      if (typeof faceDir === 'number') {
+        p.dir = faceDir;
+        p.el.style.setProperty('--person-dir', String(faceDir));
+      }
+      if (typeof zOverride === 'number') {
+        setZIndex(p.el, p.y, getScale(), zOverride);
+      }
+      updateStatus();
+    }
+
+    function resolvePersonSpot(spotKey) {
+      const { scale, w, h } = getStageDims();
+      const spot = PERSON_SPOTS[spotKey];
+      if (!spot) {
+        return { x: Math.round(w * 0.5), y: Math.round(h * 0.74), faceDir: 1, zOverride: null };
+      }
+
+      if (spot.dynamicCat) {
+        const catKeys = Object.keys(pets);
+        const catKey = pickRandom(catKeys);
+        const cat = pets[catKey];
+        const stageRect = stage.getBoundingClientRect();
+        const catRect = cat?.el?.getBoundingClientRect();
+        if (stageRect.width > 0 && catRect && catRect.width > 0) {
+          const catCenterX = catRect.left + catRect.width / 2 - stageRect.left;
+          const catBottomY = catRect.bottom - stageRect.top;
+          const standLeft = catCenterX > w * 0.45;
+          const targetX = Math.max(w * 0.18, Math.min(w * 0.82, catCenterX + (standLeft ? -46 * scale : 46 * scale)));
+          const targetY = Math.max(h * 0.52, Math.min(h * 0.86, catBottomY + 4 * scale));
+          return {
+            x: Math.round(targetX),
+            y: Math.round(targetY),
+            faceDir: standLeft ? 1 : -1,
+            zOverride: null,
+            catKey
+          };
+        }
+        return { x: Math.round(w * 0.46), y: Math.round(h * 0.74), faceDir: 1, zOverride: null, catKey };
+      }
+
+      return {
+        x: Math.round(w * spot.xPct),
+        y: Math.round(h * spot.yPct),
+        faceDir: spot.faceDir ?? 1,
+        zOverride: spot.zIndexOverride ?? null
+      };
+    }
+
+    function isSpotOccupiedByOther(id, spotKey) {
+      const spot = PERSON_SPOTS[spotKey];
+      if (!spot || !spot.exclusive) return false;
+      const other = Object.values(people).find((p) => p.id !== id);
+      if (!other) return false;
+      return other.spotKey === spotKey || other.targetSpotKey === spotKey;
+    }
+
+    function endCoupleHug(resumeTimers = true) {
+      if (hugTimer) { clearTimeout(hugTimer); hugTimer = null; }
+      if (!hugging) return;
+      hugging = false;
+      if (coupleEl) coupleEl.hidden = true;
+
+      Object.values(people).forEach((p, idx) => {
+        p.el.classList.remove('is-hidden-for-couple');
+        const coords = resolvePersonSpot(p.cfg.homeSpot);
+        p.spotKey = p.cfg.homeSpot;
+        p.targetSpotKey = null;
+        p.x = coords.x;
+        p.y = coords.y;
+        p.el.style.setProperty('--person-move-ms', '0ms');
+        p.el.style.setProperty('--person-x', `${coords.x}px`);
+        p.el.style.setProperty('--person-y', `${coords.y}px`);
+        setZIndex(p.el, coords.y, getScale(), null);
+        applyPersonVisual(p, 'idle', coords.faceDir);
+        if (resumeTimers && !paused && !reduceMotion && !document.hidden) {
+          clearPersonTimers(p);
+          p.timer = setTimeout(() => scheduleNextPersonDecision(p.id), 1800 + idx * 900);
+        }
+      });
+      updateStatus();
+    }
+
+    function movePersonTo(id, spotKey, actionName, bubbleKind = null, onArriveExtra = null) {
+      const p = people[id];
+      if (!p) return 0;
+      clearPersonTimers(p);
+
+      const { scale } = getStageDims();
+      const coords = resolvePersonSpot(spotKey);
+      const dx = coords.x - p.x;
+      const dy = coords.y - p.y;
+      const dist = Math.hypot(dx, dy);
+
+      p.targetSpotKey = spotKey;
+
+      const finish = () => {
+        clearPersonTimers(p);
+        p.spotKey = spotKey;
+        p.targetSpotKey = null;
+        p.el.style.setProperty('--person-move-ms', '0ms');
+        setZIndex(p.el, coords.y, getScale(), coords.zOverride);
+        applyPersonVisual(p, actionName, coords.faceDir, coords.zOverride);
+
+        if (actionName === 'petCat' && coords.catKey && pets[coords.catKey]) {
+          triggerReaction(pets[coords.catKey], pickRandom(['jump', 'stretch']), 'pet');
+        }
+        if (bubbleKind) showPersonBubble(p.bubble, bubbleKind);
+        if (onArriveExtra) onArriveExtra(coords);
+
+        if (!paused && !reduceMotion && !hugging) {
+          const [min, max] = PERSON_DURATIONS[actionName] || [3000, 5500];
+          p.timer = setTimeout(() => scheduleNextPersonDecision(id), randInt(min, max));
+        }
+      };
+
+      if (!paused && !reduceMotion && dist > 6) {
+        const moveMs = Math.max(500, Math.round((dist / (p.cfg.speed * scale)) * 1000));
+        const walkDir = dx < -2 ? -1 : dx > 2 ? 1 : p.dir;
+        p.walkFrame = 0;
+        applyPersonVisual(p, 'walk', walkDir);
+        setZIndex(p.el, coords.y, scale, null);
+        p.el.style.setProperty('--person-move-ms', `${moveMs}ms`);
+        p.el.style.setProperty('--person-x', `${coords.x}px`);
+        p.el.style.setProperty('--person-y', `${coords.y}px`);
+        p.x = coords.x;
+        p.y = coords.y;
+
+        p.walkInterval = setInterval(() => {
+          p.walkFrame = p.walkFrame === 0 ? 1 : 0;
+          const nextSrc = p.walkFrame === 0 ? p.assets.walk1 : p.assets.walk2;
+          if (!p.sprite.src.endsWith(nextSrc)) {
+            p.sprite.src = nextSrc;
+          }
+        }, 210);
+
+        p.timer = setTimeout(finish, moveMs);
+        return moveMs;
+      }
+
+      p.el.style.setProperty('--person-move-ms', '0ms');
+      p.el.style.setProperty('--person-x', `${coords.x}px`);
+      p.el.style.setProperty('--person-y', `${coords.y}px`);
+      p.x = coords.x;
+      p.y = coords.y;
+      finish();
+      return 0;
+    }
+
+    function scheduleNextPersonDecision(id) {
+      const p = people[id];
+      if (!p || paused || reduceMotion || hugging || document.hidden) return;
+
+      // 10% de probabilidad de abrazo espontáneo si ambos están libres
+      const other = Object.values(people).find((o) => o.id !== id);
+      if (other && other.spotKey !== 'pc' && other.targetSpotKey !== 'pc' && Math.random() < 0.1) {
+        triggerCoupleHug(false);
+        return;
+      }
+
+      const allowed = Object.keys(p.cfg.spotWeights).filter((k) => !isSpotOccupiedByOther(id, k));
+      const nextSpotKey = pickWeighted(p.cfg.spotWeights, allowed);
+      const spot = PERSON_SPOTS[nextSpotKey];
+      const action = pickRandom(spot?.actions || ['idle']);
+      movePersonTo(id, nextSpotKey, action);
+    }
+
+    function triggerCoupleHug(withScore = true) {
+      if (!coupleEl || !people.jd || !people.mc) return;
+      if (hugTimer) { clearTimeout(hugTimer); hugTimer = null; }
+      hugging = true;
+
+      const { scale, w, h } = getStageDims();
+      const jdX = Math.round(w * 0.48);
+      const mcX = Math.round(w * 0.53);
+      const meetY = Math.round(h * 0.75);
+
+      let maxMoveMs = 0;
+      [
+        { p: people.jd, x: jdX, dir: 1 },
+        { p: people.mc, x: mcX, dir: -1 }
+      ].forEach(({ p, x, dir }) => {
+        clearPersonTimers(p);
+        p.el.classList.remove('is-hidden-for-couple');
+        const dist = Math.hypot(x - p.x, meetY - p.y);
+        if (!paused && !reduceMotion && dist > 6) {
+          const moveMs = Math.max(450, Math.round((dist / (p.cfg.speed * scale)) * 1000));
+          maxMoveMs = Math.max(maxMoveMs, moveMs);
+          p.walkFrame = 0;
+          applyPersonVisual(p, 'walk', x < p.x ? -1 : x > p.x ? 1 : dir);
+          setZIndex(p.el, meetY, scale, null);
+          p.el.style.setProperty('--person-move-ms', `${moveMs}ms`);
+          p.el.style.setProperty('--person-x', `${x}px`);
+          p.el.style.setProperty('--person-y', `${meetY}px`);
+          p.x = x;
+          p.y = meetY;
+          p.walkInterval = setInterval(() => {
+            p.walkFrame = p.walkFrame === 0 ? 1 : 0;
+            const nextSrc = p.walkFrame === 0 ? p.assets.walk1 : p.assets.walk2;
+            if (!p.sprite.src.endsWith(nextSrc)) p.sprite.src = nextSrc;
+          }, 210);
+        } else {
+          p.el.style.setProperty('--person-move-ms', '0ms');
+          p.el.style.setProperty('--person-x', `${x}px`);
+          p.el.style.setProperty('--person-y', `${meetY}px`);
+          p.x = x;
+          p.y = meetY;
+          applyPersonVisual(p, 'idle', dir);
+        }
+      });
+
+      hugTimer = setTimeout(() => {
+        Object.values(people).forEach((p) => {
+          clearPersonTimers(p);
+          p.el.classList.add('is-hidden-for-couple');
+        });
+        const dims = getStageDims();
+        const cx = Math.round(dims.w * 0.505);
+        const cy = Math.round(dims.h * 0.75);
+        coupleEl.style.setProperty('--person-move-ms', '0ms');
+        coupleEl.style.setProperty('--person-x', `${cx}px`);
+        coupleEl.style.setProperty('--person-y', `${cy}px`);
+        setZIndex(coupleEl, cy, dims.scale, null);
+        coupleEl.hidden = false;
+        showPersonBubble(coupleBubble, 'hug');
+        sfx?.play('pet');
+        if (withScore && onScore) onScore(2);
+        updateStatus();
+
+        hugTimer = setTimeout(() => endCoupleHug(true), 4500);
+      }, maxMoveMs + 40);
+    }
+
+    function pickAvailable(preferredOrder = ['jd', 'mc']) {
+      return preferredOrder.find((id) => people[id]) || Object.keys(people)[0];
+    }
+
+    function ensureNotHugging() {
+      if (hugging) endCoupleHug(false);
+    }
+
+    function sendToWork() {
+      ensureNotHugging();
+      const id = (people.jd?.spotKey === 'pc' || people.jd?.targetSpotKey === 'pc') ? 'mc' : pickAvailable(['jd', 'mc']);
+      movePersonTo(id, 'pc', 'sitPc', 'pc');
+    }
+
+    function sendToCoffee() {
+      ensureNotHugging();
+      const id = (people.mc?.spotKey === 'coffee' || people.mc?.targetSpotKey === 'coffee') ? 'jd' : pickAvailable(['mc', 'jd']);
+      movePersonTo(id, 'coffee', 'coffee', 'coffee');
+    }
+
+    function sendToPlant() {
+      ensureNotHugging();
+      const id = (people.mc?.spotKey === 'plant' || people.mc?.targetSpotKey === 'plant') ? 'jd' : pickAvailable(['mc', 'jd']);
+      movePersonTo(id, 'plant', 'plant', 'plant');
+    }
+
+    function sendToWindow() {
+      ensureNotHugging();
+      const id = pickAvailable(Math.random() < 0.5 ? ['jd', 'mc'] : ['mc', 'jd']);
+      movePersonTo(id, 'window', 'lookBack', 'window');
+    }
+
+    function sendToArcade() {
+      ensureNotHugging();
+      const id = pickAvailable(Math.random() < 0.5 ? ['jd', 'mc'] : ['mc', 'jd']);
+      movePersonTo(id, 'arcade', 'arcade', 'arcade');
+    }
+
+    function sendToPetCat() {
+      ensureNotHugging();
+      const id = pickAvailable(Math.random() < 0.5 ? ['mc', 'jd'] : ['jd', 'mc']);
+      movePersonTo(id, 'petCat', 'petCat', 'petCat');
+    }
+
+    function sendToRoam() {
+      ensureNotHugging();
+      const pool = ['arcade', 'coffee', 'window', 'diploma', 'plant', 'pc'];
+      Object.keys(people).forEach((id, i) => {
+        const chosen = pool[(i * 2 + randInt(0, 1)) % pool.length];
+        const spot = PERSON_SPOTS[chosen];
+        movePersonTo(id, chosen, pickRandom(spot.actions));
+      });
+    }
+
+    function celebrateVip() {
+      if (hugging) {
+        showPersonBubble(coupleBubble, 'vip');
+        return;
+      }
+      Object.values(people).forEach((p) => {
+        clearPersonTimers(p);
+        applyPersonVisual(p, 'greet', p.dir);
+        showPersonBubble(p.bubble, 'vip');
+        if (!paused && !reduceMotion) {
+          p.timer = setTimeout(() => scheduleNextPersonDecision(p.id), 2800);
+        }
+      });
+    }
+
+    function snapPeople() {
+      if (hugging && coupleEl) {
+        const dims = getStageDims();
+        const cx = Math.round(dims.w * 0.505);
+        const cy = Math.round(dims.h * 0.75);
+        coupleEl.style.setProperty('--person-move-ms', '0ms');
+        coupleEl.style.setProperty('--person-x', `${cx}px`);
+        coupleEl.style.setProperty('--person-y', `${cy}px`);
+        setZIndex(coupleEl, cy, dims.scale, null);
+        return;
+      }
+      Object.values(people).forEach((p) => {
+        const coords = resolvePersonSpot(p.spotKey || p.cfg.homeSpot);
+        p.x = coords.x;
+        p.y = coords.y;
+        p.el.style.setProperty('--person-move-ms', '0ms');
+        p.el.style.setProperty('--person-x', `${coords.x}px`);
+        p.el.style.setProperty('--person-y', `${coords.y}px`);
+        setZIndex(p.el, coords.y, getScale(), coords.zOverride);
+      });
+    }
+
+    // Initialize JD and Melanie elements
+    ['jd', 'mc'].forEach((id) => {
+      const el = peopleWrap.querySelector(`.person--${id}`);
+      const sprite = el?.querySelector('.person__sprite');
+      const bubble = el?.querySelector('.person__bubble');
+      if (!el || !sprite) return;
+
+      const cfg = PERSON_CONFIG[id];
+      const p = {
+        id,
+        el,
+        sprite,
+        bubble,
+        cfg,
+        assets: PERSON_ASSET_MAP[id],
+        state: 'idle',
+        spotKey: cfg.homeSpot,
+        targetSpotKey: null,
+        x: 0,
+        y: 0,
+        dir: id === 'jd' ? 1 : -1,
+        walkFrame: 0,
+        timer: null,
+        walkInterval: null
+      };
+      people[id] = p;
+
+      if (interactive) {
+        el.addEventListener('click', () => {
+          ensureNotHugging();
+          clearPersonTimers(p);
+          sfx?.play('pet');
+          if (onScore) onScore(1);
+          if (onDiscover) onDiscover(id);
+          applyPersonVisual(p, 'greet', p.dir);
+          showPersonBubble(p.bubble, 'greet');
+          if (!paused && !reduceMotion) {
+            p.timer = setTimeout(() => scheduleNextPersonDecision(id), 2400);
+          }
+        });
+      }
+    });
+
+    if (coupleEl && interactive) {
+      coupleEl.addEventListener('click', () => {
+        showPersonBubble(coupleBubble, 'hug');
+        sfx?.play('pet');
+        if (onScore) onScore(1);
+      });
+    }
+
+    // Extra interactive furniture wired cleanly inside #egg-office
+    if (interactive) {
+      stage.querySelector('[data-pet-prop="lamp"]')?.addEventListener('click', () => {
+        const next = stage.dataset.lamp === 'off' ? 'on' : 'off';
+        stage.dataset.lamp = next;
+        sfx?.play('monitor');
+        if (onScore) onScore(1);
+        if (onDiscover) onDiscover('lamp');
+        const target = hugging ? null : pickRandom(Object.values(people));
+        if (target) showPersonBubble(target.bubble, next === 'on' ? 'lampOn' : 'lampOff');
+      });
+
+      stage.querySelector('[data-pet-prop="couple-frame"]')?.addEventListener('click', () => {
+        if (onDiscover) onDiscover('couple-frame');
+        triggerCoupleHug(true);
+      });
+
+      stage.querySelector('[data-pet-prop="coffee-station"]')?.addEventListener('click', () => {
+        sfx?.play('monitor');
+        if (onScore) onScore(1);
+        if (onDiscover) onDiscover('coffee');
+        sendToCoffee();
+      });
+
+      stage.querySelectorAll('[data-open-diploma]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (hugging) return;
+          const id = pickAvailable(['jd', 'mc']);
+          movePersonTo(id, 'diploma', 'lookBack', 'diploma');
+        });
+      });
+    }
+
+    snapPeople();
+    Object.values(people).forEach((p) => {
+      const coords = resolvePersonSpot(p.spotKey);
+      applyPersonVisual(p, 'idle', coords.faceDir);
+    });
+
+    return {
+      pause: () => {
+        if (hugTimer) { clearTimeout(hugTimer); hugTimer = null; }
+        Object.values(people).forEach((p) => clearPersonTimers(p));
+        if (hugging) endCoupleHug(false);
+      },
+      resume: () => {
+        snapPeople();
+        if (reduceMotion || document.hidden) return;
+        Object.values(people).forEach((p, idx) => {
+          clearPersonTimers(p);
+          p.timer = setTimeout(() => scheduleNextPersonDecision(p.id), 1400 + idx * 1100);
+        });
+      },
+      snap: snapPeople,
+      sendToWork,
+      sendToCoffee,
+      sendToPlant,
+      sendToWindow,
+      sendToArcade,
+      sendToPetCat,
+      sendToRoam,
+      triggerCoupleHug: () => triggerCoupleHug(true),
+      celebrateVip,
+      getStatusParts: () => {
+        if (hugging) return ['JD & Melanie: abrazando ♥'];
+        return ['jd', 'mc']
+          .filter((id) => people[id])
+          .map((id) => `${people[id].cfg.label}: ${PERSON_STATE_LABELS[people[id].state] || people[id].state}`);
+      }
+    };
+  }
+
+  peopleCtrl = createPeopleController();
+
   function pause() {
     paused = true;
     Object.values(pets).forEach((s) => clearTimer(s));
+    peopleCtrl?.pause();
   }
 
   function resume() {
     paused = false;
     snapToCurrentSpots();
+    peopleCtrl?.resume();
     updateStatus();
     if (reduceMotion || document.hidden) return;
     Object.values(pets).forEach((s, i) => {
@@ -750,6 +1409,7 @@ function createPetScene(stage, options = {}) {
   function handleCommand(cmd) {
     if (cmd === 'pet') {
       Object.keys(pets).forEach((g) => petCat(g));
+      peopleCtrl?.sendToPetCat();
     } else if (cmd === 'eat') {
       sendToEat();
     } else if (cmd === 'sleep') {
@@ -758,13 +1418,20 @@ function createPetScene(stage, options = {}) {
       sendToPlay();
     } else if (cmd === 'roam') {
       sendToRoam();
+    } else if (cmd === 'work') {
+      peopleCtrl?.sendToWork();
+    } else if (cmd === 'hug') {
+      peopleCtrl?.triggerCoupleHug();
     }
   }
 
   return {
     pause,
     resume,
-    snapToCurrentSpots,
+    snapToCurrentSpots: () => {
+      snapToCurrentSpots();
+      peopleCtrl?.snap();
+    },
     handleCommand,
     reactToWeather,
     celebrateVip,
@@ -1026,6 +1693,7 @@ export function initPetCompanion() {
 
   function openEgg() {
     if (!eggDialog || eggDialog.open) return;
+    preloadPersonSprites();
     cornerScene?.pause();
     document.body.classList.add('office-egg-open');
     eggDialog.showModal();

@@ -679,16 +679,16 @@
           <span class="dot dot-yellow"></span>
           <span class="dot dot-green"></span>
         </div>
-        <h2 id="office-egg-title" class="office-window-title">mi-oficina.exe — Kuki &amp; Hashi</h2>
-        <span class="office-status" id="pet-status" aria-live="polite">Kuki: atento · Hashi: atento</span>
-        <span class="office-discovery" id="pet-discovery" title="Objetos secretos descubiertos en la oficina" aria-live="polite">★ 0/8</span>
+        <h2 id="office-egg-title" class="office-window-title">mi-oficina.exe</h2>
+        <span class="office-status" id="pet-status" aria-live="polite">JD: atento · Melanie: atento · Kuki: atento · Hashi: atento</span>
+        <span class="office-discovery" id="pet-discovery" title="Objetos secretos descubiertos en la oficina" aria-live="polite">★ 0/12</span>
         <span class="office-score" id="pet-score" aria-live="polite" title="Interacciones">♥ 0</span>
         <button class="office-sfx-btn" id="pet-sfx-toggle" type="button" aria-pressed="false" aria-label="Activar sonidos retro 8-bit" title="Sonido retro 8-bit">🔇</button>
         <button class="office-egg-close" type="button" aria-label="Cerrar oficina interactiva">×</button>
       </div>
 
       <div class="office-viewport">
-        <div class="pet-stage office-scene" id="egg-office" data-weather="night">
+        <div class="pet-stage office-scene" id="egg-office" data-weather="night" data-lamp="on">
           <!-- Paredes isométricas + borde 3D del piso -->
           <svg class="room-shell" viewBox="0 0 760 490" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
@@ -719,6 +719,9 @@
 
           <!-- Piso isométrico completo (diamante exacto) -->
           <div class="pet__floor_scene" aria-hidden="true"></div>
+
+          <!-- Alfombra central isométrica -->
+          <img class="office-rug" src="img/alfombra.png" alt="" aria-hidden="true" loading="lazy">
 
           <!-- Haz de luz diagonal desde la ventana -->
           <div class="room-light-beam" aria-hidden="true"></div>
@@ -809,6 +812,17 @@
             <span class="room-prop-tooltip" id="window-tooltip">Noche</span>
           </button>
 
+          <!-- Cuadro de pareja en pared izquierda -->
+          <button
+            class="room-couple-frame"
+            type="button"
+            data-pet-prop="couple-frame"
+            aria-label="Ver foto de JD y Melanie (activar abrazo)"
+          >
+            <img class="room-couple-frame-img" src="img/cuadro-pareja.png" alt="" loading="lazy">
+            <span class="room-prop-tooltip">JD &amp; Melanie ♥</span>
+          </button>
+
           <!-- 2 Títulos universitarios Duoc UC en la pared derecha -->
           <button
             class="room-diploma room-diploma--analista"
@@ -841,9 +855,21 @@
             <span class="room-prop-tooltip">Arcade · Games JS</span>
           </button>
 
-          <!-- Escritorio + monitor interactivo + café pegado a la superficie -->
+          <!-- Lámpara de pie interactiva -->
+          <button
+            class="pet__prop_btn office-lamp"
+            type="button"
+            data-pet-prop="lamp"
+            aria-label="Encender o apagar lámpara de pie"
+            title="Lámpara de pie"
+          >
+            <span class="office-lamp-glow" aria-hidden="true"></span>
+            <img src="img/lampara-pie.png" alt="" loading="lazy">
+          </button>
+
+          <!-- Escritorio sin silla + monitor interactivo + café pegado a la superficie -->
           <div class="pet__desk_wrap">
-            <img class="pet__desk_scene" src="img/escritorio-pixelart-screen.png" alt="Escritorio pixel art con dos monitores" loading="lazy">
+            <img class="pet__desk_scene" src="img/escritorio-sin-silla.png" alt="Escritorio pixel art con dos monitores" loading="lazy">
             <button
               class="pet__monitor_screen pet__monitor_code pet__monitor_btn"
               type="button"
@@ -864,6 +890,21 @@
             </button>
           </div>
 
+          <!-- Silla de oficina separada en 2 capas (personaje sentado queda entre base y respaldo) -->
+          <img class="office-chair-base" src="img/silla-base.png" alt="" aria-hidden="true" loading="lazy">
+          <img class="office-chair-back" src="img/silla-respaldo.png" alt="" aria-hidden="true" loading="lazy">
+
+          <!-- Estación de café -->
+          <button
+            class="pet__prop_btn office-coffee-station"
+            type="button"
+            data-pet-prop="coffee-station"
+            aria-label="Preparar café en la estación de café"
+            title="Estación de café"
+          >
+            <img src="img/mesa-cafe.png" alt="" loading="lazy">
+          </button>
+
           <!-- Muebles dentro del piso isométrico -->
           <button class="pet__prop_btn pet__desk_plant" type="button" data-pet-prop="plant" aria-label="Regar planta" title="Regar planta">
             <img src="img/plant-pixel-art-back.png" alt="" loading="lazy">
@@ -878,6 +919,28 @@
           <button class="pet__prop_btn pet__desk_beds" type="button" data-pet-prop="beds" aria-label="Enviar a Kuki y Hashi a sus camas" title="Camas de Kuki y Hashi">
             <img src="img/cat_beds.png" alt="" loading="lazy">
           </button>
+
+          <!-- Personajes humanos (JD, Melanie y sprite conjunto de abrazo) -->
+          <div class="office-people">
+            <button class="person person--jd" type="button" data-state="idle" data-person-name="jd" aria-label="Saludar a JD">
+              <span class="pet__bubble person__bubble" aria-hidden="true"></span>
+              <span class="person__flip">
+                <img class="person__sprite person__sprite--idle" src="img/person/jd/idle.png" alt="JD" loading="lazy">
+              </span>
+            </button>
+            <button class="person person--mc" type="button" data-state="idle" data-person-name="mc" aria-label="Saludar a Melanie">
+              <span class="pet__bubble person__bubble" aria-hidden="true"></span>
+              <span class="person__flip">
+                <img class="person__sprite person__sprite--idle" src="img/person/mc/idle.png" alt="Melanie" loading="lazy">
+              </span>
+            </button>
+            <button class="person person--couple" type="button" data-state="hug" hidden aria-label="JD y Melanie abrazándose">
+              <span class="pet__bubble person__bubble" aria-hidden="true"></span>
+              <span class="person__flip">
+                <img class="person__sprite person__sprite--hug" src="img/person/couple/couple-hug.png" alt="JD y Melanie abrazados" loading="lazy">
+              </span>
+            </button>
+          </div>
 
           <!-- Mascotas Kuki y Hashi -->
           <div class="pet-companion">
@@ -904,9 +967,11 @@
           <button class="btn btn-sm btn-outline" type="button" data-pet-cmd="sleep">Siesta</button>
           <button class="btn btn-sm btn-outline" type="button" data-pet-cmd="play">Jugar</button>
           <button class="btn btn-sm btn-outline" type="button" data-pet-cmd="roam">Explorar</button>
+          <button class="btn btn-sm btn-outline" type="button" data-pet-cmd="work">Programar</button>
+          <button class="btn btn-sm btn-outline" type="button" data-pet-cmd="hug">Abrazar ♥</button>
           <button class="btn btn-sm btn-outline" type="button" data-pet-cmd="weather">Clima</button>
         </div>
-        <p class="office-hint">Easter Egg · Explora gatos, ventana, títulos, arcade Nebuluxe, PC, café y planta.</p>
+        <p class="office-hint">Easter Egg · Explora a JD, Melanie, Kuki, Hashi, PC, café, lámpara, cuadro, títulos y arcade.</p>
       </div>
 
       <!-- Visor interno de títulos universitarios (carga bajo demanda) -->

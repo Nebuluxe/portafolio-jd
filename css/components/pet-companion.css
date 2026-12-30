@@ -63,6 +63,8 @@
   .room-window:focus-visible,
   .room-diploma:focus-visible,
   .pet__monitor_btn:focus-visible,
+  .room-couple-frame:focus-visible,
+  .person:focus-visible,
   .office-sfx-btn:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
@@ -168,12 +170,12 @@
     height: var(--hashi-size);
   }
 
-  .pet--kuki .pet__sprite--sleep    { --pet-sleep-offset: 2px; }
+  .pet--kuki .pet__sprite--sleep    { --pet-sleep-offset: 0px; }
   .pet--hashi .pet__sprite--sleep   { --pet-sleep-offset: 0px; }
-  .pet--kuki .pet__sprite--grooming { --pet-sleep-offset: 2px; }
-  .pet--hashi .pet__sprite--grooming { --pet-sleep-offset: -2px; }
-  .pet--kuki .pet__sprite--walk     { --pet-sleep-offset: 1px; }
-  .pet--hashi .pet__sprite--walk    { --pet-sleep-offset: -1px; }
+  .pet--kuki .pet__sprite--grooming { --pet-sleep-offset: 0px; }
+  .pet--hashi .pet__sprite--grooming { --pet-sleep-offset: 0px; }
+  .pet--kuki .pet__sprite--walk     { --pet-sleep-offset: 0px; }
+  .pet--hashi .pet__sprite--walk    { --pet-sleep-offset: 0px; }
 
   .pet[data-state="sleep"]::after {
     content: "z";
@@ -202,8 +204,8 @@
     --pet-scale: 1;
     --pet-right: calc(195px * var(--pet-scale));
     --pet-bottom: calc(18px * var(--pet-scale) + env(safe-area-inset-bottom));
-    --kuki-size: calc(112px * var(--pet-scale));
-    --hashi-size: calc(100px * var(--pet-scale));
+    --kuki-size: calc(70px * var(--pet-scale));
+    --hashi-size: calc(60px * var(--pet-scale));
     --pet-gap: calc(8px * var(--pet-scale));
 
     position: fixed;
@@ -303,9 +305,9 @@
 
   .pet-stage--corner .pet__desk_beds {
     z-index: 4;
-    width: calc(190px * var(--pet-scale));
+    width: calc(170px * var(--pet-scale));
     right: calc(10px * var(--pet-scale));
-    bottom: calc(2px * var(--pet-scale) + env(safe-area-inset-bottom));
+    bottom: calc(-10px * var(--pet-scale) + env(safe-area-inset-bottom));
   }
 
   .pet-egg-hint {
@@ -347,8 +349,8 @@
       --pet-scale: 0.46;
       --pet-right: 12px;
       --pet-bottom: calc(12px + env(safe-area-inset-bottom));
-      --kuki-size: 62px;
-      --hashi-size: 54px;
+      --kuki-size: 48px;
+      --hashi-size: 42px;
       --pet-gap: 6px;
     }
 
@@ -503,6 +505,8 @@
 
   .office-viewport {
     position: relative;
+    isolation: isolate;
+    z-index: 1;
     flex: 1;
     min-height: 0;
     padding: 0.75rem 0.5rem 0.5rem;
@@ -520,11 +524,13 @@
     --pet-scale: 1.05;
     --pet-right: auto;
     --pet-bottom: calc(64px * var(--pet-scale));
-    --kuki-size: calc(102px * var(--pet-scale));
-    --hashi-size: calc(90px * var(--pet-scale));
+    --kuki-size: calc(65px * var(--pet-scale));
+    --hashi-size: calc(55px * var(--pet-scale));
     --pet-gap: calc(6px * var(--pet-scale));
 
     position: relative;
+    isolation: isolate;
+    z-index: 1;
     width: calc(760px * var(--pet-scale));
     height: calc(490px * var(--pet-scale));
     flex-shrink: 0;
@@ -579,11 +585,25 @@
     pointer-events: none;
   }
 
+  /* Alfombra central isométrica */
+  .office-rug {
+    position: absolute;
+    left: 32%;
+    top: 53%;
+    width: 37%;
+    height: auto;
+    z-index: 2;
+    pointer-events: none;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    opacity: 0.96;
+  }
+
   /* Haz de luz desde la ventana izquierda hacia el piso */
   .room-light-beam {
     position: absolute;
     inset: 0;
-    z-index: 2;
+    z-index: 3;
     pointer-events: none;
     clip-path: polygon(15% 54.5%, 30% 43.5%, 64% 66%, 35% 84%);
     background: linear-gradient(125deg, rgba(125, 211, 252, 0.16) 0%, rgba(125, 211, 252, 0.02) 72%, transparent 100%);
@@ -630,7 +650,7 @@
       top: 33.6%;
       width: 15%;
       height: 22%;
-      z-index: 3;
+      z-index: 4;
       padding: 0;
       border: 0;
       background: transparent;
@@ -725,10 +745,49 @@
     100% { transform: translate(-12px, 34px); opacity: 0; }
   }
 
+  /* Cuadro de pareja en pared izquierda (sobre el monitor) */
+  .room-couple-frame {
+    position: absolute;
+    left: 35.2%;
+    top: 12.2%;
+    width: 8%;
+    height: auto;
+    z-index: 5;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    transition: filter 0.18s ease, transform 0.18s ease;
+  }
+
+  .room-couple-frame-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
+  }
+
+  .room-couple-frame:hover,
+  .room-couple-frame:focus-visible {
+    outline: none;
+    filter: drop-shadow(0 0 9px #49f6ffb4);
+    transform: translateY(-2px);
+  }
+
+  .room-couple-frame:hover .room-prop-tooltip,
+  .room-couple-frame:focus-visible .room-prop-tooltip {
+    opacity: 1;
+    transform: translate(-50%, -10px);
+  }
+
   /* 2 Títulos universitarios Duoc UC en pared derecha (sprite isométrico) */
   .room-diploma {
     position: absolute;
-    z-index: 7;
+    z-index: 5;
     padding: 0;
     margin: 0;
     border: 0;
@@ -765,10 +824,10 @@
   .room-arcade {
     position: absolute;
     left: 70.5%;
-    top: 24.5%;
-    width: 22%;
+    top: 28.5%;
+    width: 14%;
     height: auto;
-    z-index: 7;
+    z-index: 420;
     padding: 0;
     margin: 0;
     border: 0;
@@ -815,15 +874,103 @@
     transform: translate(-50%, -10px);
   }
 
-  /* Escritorio + monitor interactivo + café pegado a la mesa */
+  /* Lámpara de pie cálida interactiva (apoyada en el piso, detrás de la mesa de café) */
+  .office-lamp {
+    position: absolute;
+    left: 47.6%;
+    top: 17.5%;
+    width: 4.6%;
+    height: auto;
+    z-index: 330;
+    transform-origin: center bottom;
+  }
+
+  .office-lamp img {
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.48));
+    transition: filter 0.3s ease;
+  }
+
+  .office-lamp-glow {
+    position: absolute;
+    left: 50%;
+    top: 18%;
+    width: 340%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(253, 224, 71, 0.46) 0%,
+      rgba(251, 191, 36, 0.22) 34%,
+      rgba(245, 158, 11, 0.06) 62%,
+      transparent 78%
+    );
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.9;
+    transition: opacity 0.35s ease;
+  }
+
+  .office-scene[data-weather="sunset"] .office-lamp-glow { opacity: 0.45; }
+  .office-scene[data-weather="day"] .office-lamp-glow { opacity: 0.2; }
+  .office-scene[data-lamp="off"] .office-lamp-glow { opacity: 0; }
+  .office-scene[data-lamp="off"] .office-lamp img {
+    filter: brightness(0.68) saturate(0.75) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.48));
+  }
+
+  /* Escritorio sin silla + monitor interactivo + café pegado a la mesa */
   .pet-stage.office-scene .pet__desk_wrap {
     position: absolute;
-    z-index: 5;
-    left: 28.5%;
-    top: 18%;
-    width: 28.5%;
+    z-index: 350;
+    left: 30.5%;
+    top: 24%;
+    width: 23%;
     isolation: isolate;
     pointer-events: none;
+  }
+
+  /* Silla de oficina en 2 capas (personaje sentado queda en z-index: 375) */
+  .office-chair-base {
+  position: absolute;
+    left: 44.5%;
+    top: 45%;
+    width: 7%;
+    height: auto;
+    z-index: 368;
+    pointer-events: none;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+  }
+
+  .office-chair-back {
+    position: absolute;
+    left: 48.0%;
+    top: 39.4%;
+    width: 4.4%;
+    height: auto;
+    z-index: 382;
+    pointer-events: none;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+  }
+
+  /* Estación de café interactiva */
+  .office-coffee-station {
+    position: absolute;
+    left: 10.5%;
+    top: 44.5%;
+    width: 11.2%;
+    height: auto;
+    z-index: 390;
+    transform-origin: center bottom;
+  }
+
+  .office-coffee-station img {
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.48));
   }
 
   .pet-stage.office-scene .pet__desk_scene {
@@ -908,7 +1055,7 @@
   }
 
   .pet-stage.office-scene .pet__desk_plant {
-    z-index: 7;
+    z-index: 345;
     left: 59.5%;
     top: 30%;
     right: auto;
@@ -929,9 +1076,9 @@
   }
 
   .pet-stage.office-scene .pet__desk_trash {
-    z-index: 4;
-    left: 53.5%;
-    top: 40%;
+    z-index: 335;
+    left: 49.5%;
+    top: 38%;
     right: auto;
     bottom: auto;
     width: 7%;
@@ -939,36 +1086,158 @@
   }
 
   .pet-stage.office-scene .pet__desk_sand_box {
-    z-index: 6;
-    left: 19.5%;
-    top: 53.5%;
+    z-index: 415;
+    left: 19.8%;
+    top: 58.5%;
     right: auto;
     bottom: auto;
-    width: 13%;
+    width: 12.2%;
   }
 
   .pet-stage.office-scene .pet__desk_plate {
-    z-index: 6;
-    left: 31%;
-    top: 63.5%;
+    z-index: 455;
+    left: 31.5%;
+    top: 66.5%;
     right: auto;
     bottom: auto;
-    width: 11.2%;
+    width: 11%;
   }
 
   .pet-stage.office-scene .pet__desk_beds {
-    z-index: 6;
-    left: 46%;
-    top: 69%;
+    z-index: 515;
+    left: 44.5%;
+    top: 73.5%;
     right: auto;
     bottom: auto;
-    width: 20.5%;
+    width: 18%;
+    z-index: 2;
   }
 
   .pet-stage.office-scene .pet-companion {
     left: 27%;
     right: auto;
     bottom: calc(68px * var(--pet-scale));
+    z-index: 460;
+  }
+
+  /* ==============================================================
+     PERSONAJES HUMANOS (JD, Melanie y Couple Hug)
+     Sin z-index en .office-people para que cada .person participe
+     directamente del stacking context de #egg-office (silla 368/382).
+  ============================================================== */
+  .office-people {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .person {
+    --person-w: calc(130px * var(--pet-scale));
+    --person-h: calc(162px * var(--pet-scale));
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin-left: calc(var(--person-w) * -0.5);
+    margin-top: calc(var(--person-h) * -1);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    pointer-events: auto;
+    cursor: pointer;
+    transform: translate3d(var(--person-x, 0px), var(--person-y, 0px), 0);
+    transition: transform var(--person-move-ms, 0ms) linear, opacity 0.25s ease;
+    will-change: transform;
+  }
+
+  .person--couple {
+    --person-w: calc(195px * var(--pet-scale));
+    --person-h: calc(162px * var(--pet-scale));
+  }
+
+  .person.is-hidden-for-couple {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .person[hidden] {
+    display: none !important;
+  }
+
+  .person__flip {
+    display: inline-block;
+    transform-origin: center bottom;
+    transform: scaleX(var(--person-dir, 1));
+  }
+
+  .person__sprite {
+    display: block;
+    width: var(--person-w);
+    height: var(--person-h);
+    object-fit: contain;
+    object-position: center bottom;
+    border-radius: 0;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.48));
+    transition: filter 0.18s ease;
+  }
+
+  .person:hover .person__sprite {
+    filter: drop-shadow(0 0 8px #49f6ffb4);
+  }
+
+  .person__bubble {
+    top: 2px;
+  }
+
+  .person[data-state="idle"] .person__sprite,
+  .person[data-state="look-back"] .person__sprite {
+    animation: person-breathe 2.8s steps(2) infinite;
+  }
+
+  @keyframes person-breathe {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50%      { transform: translate3d(0, -1px, 0); }
+  }
+
+  .person__sprite--walk {
+    animation: person-walk-bob 0.36s steps(2) infinite alternate;
+  }
+
+  @keyframes person-walk-bob {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(0, -2.5px, 0); }
+  }
+
+  .person__sprite--sit-pc {
+    animation: person-typing 0.32s steps(2) infinite alternate;
+  }
+
+  @keyframes person-typing {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(0, -1px, 0); }
+  }
+
+  .person__sprite--arcade {
+    animation: person-arcade 0.3s steps(2) infinite alternate;
+  }
+
+  @keyframes person-arcade {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(0, -2px, 0); }
+  }
+
+  .person__sprite--coffee,
+  .person__sprite--plant,
+  .person__sprite--pet-cat,
+  .person__sprite--greet,
+  .person__sprite--hug {
+    animation: person-cozy 1.8s steps(2) infinite alternate;
+  }
+
+  @keyframes person-cozy {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(0, -1.5px, 0); }
   }
 
   /* Burbuja de reacción */
@@ -1033,7 +1302,7 @@
   .diploma-viewer {
     position: absolute;
     inset: 0;
-    z-index: 30;
+    z-index: 1000;
     display: flex;
     align-items: flex-start;
     justify-content: center;
@@ -1121,7 +1390,7 @@
   .arcade-viewer {
     position: absolute;
     inset: 0;
-    z-index: 32;
+    z-index: 1010;
     display: flex;
     flex-direction: column;
     background: #041118;
@@ -1238,13 +1507,12 @@
   }
 
   .pet__sprite--walk {
-    animation: pet-walk 0.42s steps(3) infinite alternate;
+    animation: pet-walk 0.38s steps(2) infinite alternate;
   }
 
   @keyframes pet-walk {
-    0%   { transform: translate3d(0, var(--pet-sleep-offset, 0px), 0) rotate(-1.5deg); }
-    50%  { transform: translate3d(0, calc(var(--pet-sleep-offset, 0px) - 3px), 0) rotate(0deg); }
-    100% { transform: translate3d(0, var(--pet-sleep-offset, 0px), 0) rotate(1.5deg); }
+    0%   { transform: translate3d(0, var(--pet-sleep-offset, 0px), 0) rotate(-0.8deg); }
+    100% { transform: translate3d(0, calc(var(--pet-sleep-offset, 0px) - 2px), 0) rotate(0.8deg); }
   }
 
   .pet__sprite--jump {
@@ -1317,7 +1585,10 @@
     .code-line--cursor,
     .win-star,
     .win-rain line,
-    .pet__desk_plant.is-wiggling {
+    .pet__desk_plant.is-wiggling,
+    .person,
+    .person__sprite,
+    .office-lamp-glow {
       animation: none !important;
       transition: none !important;
     }
