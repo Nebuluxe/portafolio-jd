@@ -152,28 +152,40 @@ const PERSON_CONFIG = {
   jd: {
     label: 'JD',
     speed: 78,
-    homeSpot: 'rugLeft',
-    spotWeights: { rugLeft: 18, pc: 24, arcade: 16, coffee: 12, window: 10, diploma: 8, plant: 4, petCat: 8 }
+    homeSpot: 'centerLeft',
+    spotWeights: { centerLeft: 18, pc: 24, arcade: 16, coffee: 12, window: 10, diploma: 8, plant: 4, petCat: 8 }
   },
   mc: {
     label: 'Melanie',
     speed: 74,
-    homeSpot: 'rugRight',
-    spotWeights: { rugRight: 18, pc: 12, arcade: 12, coffee: 18, window: 12, diploma: 8, plant: 10, petCat: 10 }
+    homeSpot: 'centerRight',
+    spotWeights: { centerRight: 18, pc: 12, arcade: 12, coffee: 18, window: 12, diploma: 8, plant: 10, petCat: 10 }
   }
 };
 
 const PERSON_SPOTS = {
-  rugLeft:  { xPct: 0.45, yPct: 0.74, faceDir: 1,  actions: ['idle', 'coffee', 'greet'] },
-  rugRight: { xPct: 0.56, yPct: 0.74, faceDir: -1, actions: ['idle', 'coffee', 'greet'] },
-  pc:       { xPct: 0.468, yPct: 0.548, faceDir: 1, actions: ['sitPc'], exclusive: true, zIndexOverride: 375 },
-  arcade:   { xPct: 0.71, yPct: 0.67, faceDir: 1,  actions: ['arcade'], exclusive: true },
-  coffee:   { xPct: 0.24, yPct: 0.64, faceDir: 1,  actions: ['coffee'], exclusive: true },
-  window:   { xPct: 0.23, yPct: 0.59, faceDir: 1,  actions: ['lookBack'], exclusive: true },
-  diploma:  { xPct: 0.64, yPct: 0.55, faceDir: -1, actions: ['lookBack'] },
-  plant:    { xPct: 0.568, yPct: 0.545, faceDir: 1,  actions: ['plant'], exclusive: true },
-  petCat:   { dynamicCat: true, actions: ['petCat'], exclusive: true }
+  centerLeft:  { xPct: 0.45, yPct: 0.69, faceDir: 1,  actions: ['idle', 'coffee', 'greet'] },
+  centerRight: { xPct: 0.58, yPct: 0.68, faceDir: -1, actions: ['idle', 'coffee', 'greet'] },
+  pc:          { xPct: 0.474, yPct: 0.562, faceDir: 1, actions: ['sitPc'], exclusive: true, zIndexOverride: 375 },
+  arcade:      { xPct: 0.688, yPct: 0.648, faceDir: 1,  actions: ['arcade'], exclusive: true },
+  coffee:      { xPct: 0.252, yPct: 0.592, faceDir: 1,  actions: ['coffee'], exclusive: true },
+  window:      { xPct: 0.245, yPct: 0.562, faceDir: 1,  actions: ['lookBack'], exclusive: true },
+  diploma:     { xPct: 0.642, yPct: 0.535, faceDir: -1, actions: ['lookBack'] },
+  plant:       { xPct: 0.568, yPct: 0.535, faceDir: 1,  actions: ['plant'], exclusive: true },
+  petCat:      { dynamicCat: true, actions: ['petCat'], exclusive: true }
 };
+
+const COUPLE_CENTER = { xPct: 0.525, yPct: 0.69 };
+
+/* Restringe coordenadas normalizadas (xPct, yPct) dentro del diamante del piso */
+function clampToFloorDiamond(xPct, yPct) {
+  const cy = Math.max(0.45, Math.min(0.89, yPct));
+  const halfSpan = cy <= 0.653
+    ? 0.06 + (cy - 0.35) / (0.653 - 0.35) * 0.33
+    : 0.06 + (0.95 - cy) / (0.95 - 0.653) * 0.33;
+  const cx = Math.max(0.5 - halfSpan, Math.min(0.5 + halfSpan, xPct));
+  return { xPct: cx, yPct: cy };
+}
 
 const PERSON_DURATIONS = {
   idle:     [3400, 6200],
@@ -199,6 +211,16 @@ const PERSON_CLASS_STATE = {
   hug: 'hug'
 };
 
+const POOP_ASSETS = {
+  open: 'img/caca-ojos-abiertos.png',
+  closed: 'img/caca-ojos-cerrados.png'
+};
+
+const POOP_BUBBLES = {
+  spawn: ['holi~ ✨', '¡listo! ^_^', 'miau... 💩'],
+  clean: ['¡limpio! 🧹', '¡gracias! ✨', 'qué alivio 😅']
+};
+
 let personSpritesPreloaded = false;
 function preloadPersonSprites() {
   if (personSpritesPreloaded) return;
@@ -211,23 +233,27 @@ function preloadPersonSprites() {
   });
   const coupleImg = new Image();
   coupleImg.src = PERSON_ASSET_MAP.couple;
+  Object.values(POOP_ASSETS).forEach((src) => {
+    const img = new Image();
+    img.src = src;
+  });
 }
 
 const PROP_TARGETS = {
   food: {
     selector: '.pet__desk_plate',
-    anchorX: 0.42,
-    anchorY: 0.78,
-    offsetX: 38,
-    offsetY: 12,
-    faceDir: -1
+    anchorX: 0.16,
+    anchorY: 0.72,
+    offsetX: -18,
+    offsetY: 4,
+    faceDir: 1
   },
   water: {
     selector: '.pet__desk_plate',
-    anchorX: 0.68,
+    anchorX: 0.88,
     anchorY: 0.56,
-    offsetX: 36,
-    offsetY: 14,
+    offsetX: 20,
+    offsetY: 4,
     faceDir: -1
   },
   sandbox: {
@@ -235,23 +261,23 @@ const PROP_TARGETS = {
     anchorX: 0.48,
     anchorY: 0.72,
     offsetX: 0,
-    offsetY: 4,
+    offsetY: 2,
     faceDir: -1
   },
   bedHashi: {
     selector: '.pet__desk_beds',
-    anchorX: 0.28,
+    anchorX: 0.26,
     anchorY: 0.66,
     offsetX: 0,
-    offsetY: 4,
+    offsetY: 2,
     faceDir: 1
   },
   bedKuki: {
     selector: '.pet__desk_beds',
-    anchorX: 0.74,
-    anchorY: 0.84,
+    anchorX: 0.76,
+    anchorY: 0.82,
     offsetX: 0,
-    offsetY: 4,
+    offsetY: 2,
     faceDir: -1
   },
   window: {
@@ -264,10 +290,10 @@ const PROP_TARGETS = {
   },
   arcade: {
     selector: '.room-arcade',
-    anchorX: 0.15,
-    anchorY: 0.92,
-    offsetX: -14,
-    offsetY: 16,
+    anchorX: 0.12,
+    anchorY: 0.94,
+    offsetX: -16,
+    offsetY: 10,
     faceDir: 1
   }
 };
@@ -477,6 +503,75 @@ function createPetScene(stage, options = {}) {
   let paused = false;
   let peopleCtrl = null;
 
+  // Popó interactiva kawaii dentro del arenero (solo en #egg-office)
+  const poopEl = stage.querySelector('[data-pet-prop="poop"]');
+  const poopSprite = poopEl?.querySelector('.office-poop__sprite') || null;
+  const poopBubble = poopEl?.querySelector('.office-poop__bubble') || null;
+  let hasPoop = false;
+  let poopBlinkTimer = null;
+  let poopCleanTimer = null;
+
+  function showStaticBubble(elBubble, list) {
+    if (!elBubble || !list?.length) return;
+    elBubble.textContent = pickRandom(list);
+    elBubble.classList.remove('pet__bubble--active');
+    void elBubble.offsetWidth;
+    elBubble.classList.add('pet__bubble--active');
+  }
+
+  function clearPoopTimers() {
+    if (poopBlinkTimer) { clearTimeout(poopBlinkTimer); poopBlinkTimer = null; }
+    if (poopCleanTimer) { clearTimeout(poopCleanTimer); poopCleanTimer = null; }
+  }
+
+  function schedulePoopBlink(isOpen = true) {
+    if (poopBlinkTimer) { clearTimeout(poopBlinkTimer); poopBlinkTimer = null; }
+    if (!hasPoop || !poopSprite || paused || reduceMotion || document.hidden) return;
+    const delay = isOpen ? randInt(1800, 3200) : randInt(450, 700);
+    poopBlinkTimer = setTimeout(() => {
+      if (!hasPoop || !poopSprite || paused || reduceMotion || document.hidden) return;
+      const nextOpen = !isOpen;
+      const nextSrc = nextOpen ? POOP_ASSETS.open : POOP_ASSETS.closed;
+      if (!poopSprite.src.endsWith(nextSrc)) {
+        poopSprite.src = nextSrc;
+      }
+      schedulePoopBlink(nextOpen);
+    }, delay);
+  }
+
+  function spawnPoop() {
+    if (!poopEl || !poopSprite || hasPoop) return;
+    clearPoopTimers();
+    hasPoop = true;
+    poopSprite.src = POOP_ASSETS.open;
+    poopEl.classList.remove('is-cleaning', 'is-spawning');
+    poopEl.hidden = false;
+    void poopEl.offsetWidth;
+    poopEl.classList.add('is-spawning');
+    showStaticBubble(poopBubble, POOP_BUBBLES.spawn);
+    schedulePoopBlink(true);
+  }
+
+  function cleanPoop() {
+    if (!poopEl || !poopSprite || !hasPoop) return false;
+    if (poopBlinkTimer) { clearTimeout(poopBlinkTimer); poopBlinkTimer = null; }
+    hasPoop = false;
+    poopSprite.src = POOP_ASSETS.closed;
+    sfx?.play('plant');
+    if (onScore) onScore(2);
+    const cat = pickRandom(Object.values(pets));
+    if (cat?.bubble) showStaticBubble(cat.bubble, POOP_BUBBLES.clean);
+    poopEl.classList.remove('is-spawning');
+    poopEl.classList.add('is-cleaning');
+    poopCleanTimer = setTimeout(() => {
+      poopCleanTimer = null;
+      poopEl.hidden = true;
+      poopEl.classList.remove('is-cleaning');
+      poopSprite.src = POOP_ASSETS.open;
+    }, 280);
+    return true;
+  }
+
   const exclusiveGroups = {
     food: 'plates',
     water: 'plates',
@@ -556,6 +651,18 @@ function createPetScene(stage, options = {}) {
     };
   }
 
+  const isOfficeScene = stage.classList.contains('office-scene');
+
+  function updateCatZIndex(s, targetYOffset = null) {
+    if (!isOfficeScene || !s?.el) return;
+    const scale = getScale();
+    const stageH = stage.clientHeight || Math.round(490 * scale);
+    const homeBottomFromTop = stageH - (parseFloat(getComputedStyle(container).bottom) || 0);
+    const yOff = typeof targetYOffset === 'number' ? targetYOffset : s.y;
+    const footY = homeBottomFromTop + yOff;
+    s.el.style.zIndex = String(100 + Math.round(footY / Math.max(scale, 0.1)));
+  }
+
   function applyVisualState(s, stateName, faceDir) {
     const targetSrc = s.assets[stateName] || s.assets.idle;
     s.sprite.onerror = () => { s.sprite.src = s.assets.idle; };
@@ -569,6 +676,7 @@ function createPetScene(stage, options = {}) {
       s.dir = faceDir;
       s.el.style.setProperty('--pet-dir', String(faceDir));
     }
+    updateCatZIndex(s);
     updateStatus();
   }
 
@@ -637,6 +745,7 @@ function createPetScene(stage, options = {}) {
       s.el.style.setProperty('--pet-y', `${coords.y}px`);
       s.x = coords.x;
       s.y = coords.y;
+      updateCatZIndex(s, coords.y);
 
       s.walkInterval = setInterval(() => {
         s.walkFrame = s.walkFrame === 0 ? 1 : 0;
@@ -655,6 +764,7 @@ function createPetScene(stage, options = {}) {
       s.el.style.setProperty('--pet-y', `${coords.y}px`);
       s.x = coords.x;
       s.y = coords.y;
+      updateCatZIndex(s, coords.y);
       arriveAndAct(gender, spotKey, actionName, coords.faceDir, bubbleKind);
     }
   }
@@ -675,6 +785,9 @@ function createPetScene(stage, options = {}) {
 
     const [min, max] = s.cfg.durations[actionName] || [2500, 5000];
     s.timer = setTimeout(() => {
+      if (actionName === 'sandbox') {
+        spawnPoop();
+      }
       scheduleNextDecision(gender);
     }, randInt(min, max));
   }
@@ -692,6 +805,7 @@ function createPetScene(stage, options = {}) {
         s.el.style.setProperty('--pet-y', `${coords.y}px`);
         s.x = coords.x;
         s.y = coords.y;
+        updateCatZIndex(s, coords.y);
       }
     });
   }
@@ -861,7 +975,16 @@ function createPetScene(stage, options = {}) {
   if (interactive) {
     stage.querySelector('[data-pet-prop="plate"]')?.addEventListener('click', sendToEat);
     stage.querySelector('[data-pet-prop="beds"]')?.addEventListener('click', sendToSleep);
-    stage.querySelector('[data-pet-prop="sandbox"]')?.addEventListener('click', sendToSandbox);
+    stage.querySelector('[data-pet-prop="sandbox"]')?.addEventListener('click', () => {
+      if (hasPoop) {
+        cleanPoop();
+      } else {
+        sendToSandbox();
+      }
+    });
+    poopEl?.addEventListener('click', () => {
+      cleanPoop();
+    });
     stage.querySelector('[data-pet-prop="coffee"]')?.addEventListener('click', sendToCoffee);
 
     const monitorBtn = stage.querySelector('[data-pet-prop="monitor"]');
@@ -966,23 +1089,27 @@ function createPetScene(stage, options = {}) {
         if (stageRect.width > 0 && catRect && catRect.width > 0) {
           const catCenterX = catRect.left + catRect.width / 2 - stageRect.left;
           const catBottomY = catRect.bottom - stageRect.top;
-          const standLeft = catCenterX > w * 0.45;
-          const targetX = Math.max(w * 0.18, Math.min(w * 0.82, catCenterX + (standLeft ? -46 * scale : 46 * scale)));
-          const targetY = Math.max(h * 0.52, Math.min(h * 0.86, catBottomY + 4 * scale));
+          const inBed = cat.spotKey === 'bed' || cat.state === 'sleep';
+          const standLeft = catKey === 'hashi' ? true : (catKey === 'kuki' ? false : catCenterX > w * 0.48);
+          const xOffset = inBed ? (standLeft ? -62 * scale : 62 * scale) : (standLeft ? -48 * scale : 48 * scale);
+          const rawX = catCenterX + xOffset;
+          const rawY = inBed ? Math.min(catBottomY - 22 * scale, h * 0.72) : catBottomY + 2 * scale;
+          const clamped = clampToFloorDiamond(rawX / w, rawY / h);
           return {
-            x: Math.round(targetX),
-            y: Math.round(targetY),
+            x: Math.round(clamped.xPct * w),
+            y: Math.round(clamped.yPct * h),
             faceDir: standLeft ? 1 : -1,
             zOverride: null,
             catKey
           };
         }
-        return { x: Math.round(w * 0.46), y: Math.round(h * 0.74), faceDir: 1, zOverride: null, catKey };
+        return { x: Math.round(w * 0.46), y: Math.round(h * 0.70), faceDir: 1, zOverride: null, catKey };
       }
 
+      const clampedSpot = spot.zIndexOverride ? spot : clampToFloorDiamond(spot.xPct, spot.yPct);
       return {
-        x: Math.round(w * spot.xPct),
-        y: Math.round(h * spot.yPct),
+        x: Math.round(w * clampedSpot.xPct),
+        y: Math.round(h * clampedSpot.yPct),
         faceDir: spot.faceDir ?? 1,
         zOverride: spot.zIndexOverride ?? null
       };
@@ -1112,9 +1239,9 @@ function createPetScene(stage, options = {}) {
       hugging = true;
 
       const { scale, w, h } = getStageDims();
-      const jdX = Math.round(w * 0.48);
-      const mcX = Math.round(w * 0.53);
-      const meetY = Math.round(h * 0.75);
+      const jdX = Math.round(w * (COUPLE_CENTER.xPct - 0.025));
+      const mcX = Math.round(w * (COUPLE_CENTER.xPct + 0.025));
+      const meetY = Math.round(h * COUPLE_CENTER.yPct);
 
       let maxMoveMs = 0;
       [
@@ -1156,8 +1283,8 @@ function createPetScene(stage, options = {}) {
           p.el.classList.add('is-hidden-for-couple');
         });
         const dims = getStageDims();
-        const cx = Math.round(dims.w * 0.505);
-        const cy = Math.round(dims.h * 0.75);
+        const cx = Math.round(dims.w * COUPLE_CENTER.xPct);
+        const cy = Math.round(dims.h * COUPLE_CENTER.yPct);
         coupleEl.style.setProperty('--person-move-ms', '0ms');
         coupleEl.style.setProperty('--person-x', `${cx}px`);
         coupleEl.style.setProperty('--person-y', `${cy}px`);
@@ -1244,8 +1371,8 @@ function createPetScene(stage, options = {}) {
     function snapPeople() {
       if (hugging && coupleEl) {
         const dims = getStageDims();
-        const cx = Math.round(dims.w * 0.505);
-        const cy = Math.round(dims.h * 0.75);
+        const cx = Math.round(dims.w * COUPLE_CENTER.xPct);
+        const cy = Math.round(dims.h * COUPLE_CENTER.yPct);
         coupleEl.style.setProperty('--person-move-ms', '0ms');
         coupleEl.style.setProperty('--person-x', `${cx}px`);
         coupleEl.style.setProperty('--person-y', `${cy}px`);
@@ -1391,6 +1518,7 @@ function createPetScene(stage, options = {}) {
   function pause() {
     paused = true;
     Object.values(pets).forEach((s) => clearTimer(s));
+    clearPoopTimers();
     peopleCtrl?.pause();
   }
 
@@ -1400,6 +1528,7 @@ function createPetScene(stage, options = {}) {
     peopleCtrl?.resume();
     updateStatus();
     if (reduceMotion || document.hidden) return;
+    if (hasPoop) schedulePoopBlink(true);
     Object.values(pets).forEach((s, i) => {
       clearTimer(s);
       s.timer = setTimeout(() => scheduleNextDecision(s.gender), 800 + i * 900);
